@@ -143,12 +143,11 @@ TOOLS = [
     },
     {
         "name": "document_observe",
-        "description": "Observe the bound document window.",
+        "description": "Observe the bound spreadsheet table. Optional rows selects a table row or range.",
         "inputSchema": {
             "type": "object",
             "properties": {
                 "rows": {"type": "string"},
-                "within": {"type": "string"},
             },
         },
     },
@@ -167,7 +166,7 @@ TOOLS = [
     },
     {
         "name": "enter_cell",
-        "description": "Enter one authorized cell with the verified compound GUI transaction.",
+        "description": "Enter one cell in the bound spreadsheet. Observation, authorization, and independent commit verification happen internally.",
         "inputSchema": {
             "type": "object",
             "properties": {

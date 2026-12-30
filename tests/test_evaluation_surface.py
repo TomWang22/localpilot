@@ -78,6 +78,35 @@ class EvaluationSurfaceTests(unittest.TestCase):
             listed = self.surface.handle("files_list", {"path": path})
             self.assertIn("outcome: not_started", listed)
 
+    def test_observe_uses_table_scope_without_model_supplied_selector(self) -> None:
+        opened = self.surface.handle(
+            "document_open",
+            {"path": "documents/Capability-Register.xlsx"},
+        )
+        self.assertIn("outcome: verified_success", opened)
+        reply = self.surface.handle(
+            "document_observe",
+            {"rows": "1", "within": "A1:F6"},
+        )
+        self.assertIn("outcome: verified_success", reply)
+        observe_calls = [args for name, args in self.desktop.calls if name == "observe"]
+        self.assertEqual(observe_calls[-1]["within"], "AXTable")
+        self.assertEqual(observe_calls[-1]["rows"], "1")
+        self.assertIn('AXCell "item" table_row=1 table_col=A', reply)
+
+    def test_enter_cell_does_not_require_a_separate_authorize_call(self) -> None:
+        opened = self.surface.handle(
+            "document_open",
+            {"path": "documents/Capability-Register.xlsx"},
+        )
+        self.assertIn("outcome: verified_success", opened)
+        reply = self.surface.handle(
+            "enter_cell",
+            {"table_row": "2", "table_col": "B", "value": "4"},
+        )
+        self.assertIn("outcome: verified_success", reply)
+        self.assertEqual(self.desktop.committed_b, "4")
+
     def test_surface_opens_authorized_workbook_from_closed_state(self) -> None:
         reply = self.surface.handle(
             "document_open",

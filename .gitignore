@@ -34,9 +34,14 @@ tmp/
 .cache/
 .openclaw/
 
-# Held-out evaluation answers stay outside the product tree
+# Held-out evaluation answers and demonstration artifacts stay outside the product tree
 **/expected-after-eval.json
+**/expected-four-record.json
 **/heldout-eval-answers/
+**/heldout-eval-input-consistent/
+*.xlsx
+*.xls
+*.numbers
 
 # Language and package artifacts (populated as the stack is chosen)
 node_modules/

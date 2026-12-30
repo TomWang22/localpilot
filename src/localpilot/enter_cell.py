@@ -106,10 +106,11 @@ class CellEnterTransaction:
             )
         if not self.editor_open:
             if self.committed_value and not cell_values_match(self.committed_value, self.intended):
-                return self._result(
-                    "not_started",
-                    detail="The target cell already contains a different committed value.",
-                )
+                if not self.target.get("allow_overwrite"):
+                    return self._result(
+                        "not_started",
+                        detail="The target cell already contains a different committed value.",
+                    )
             opened = self._dispatch(
                 "double_click",
                 {
@@ -132,31 +133,15 @@ class CellEnterTransaction:
                     detail="The inline editor was not independently observed as open in the target cell.",
                 )
         if self.editor_text and not cell_values_match(self.editor_text, self.intended):
-            return self._result(
-                "not_started",
-                detail="The open editor text does not match the intended value.",
-            )
+            if not self.target.get("allow_overwrite"):
+                return self._result(
+                    "not_started",
+                    detail="The open editor text does not match the intended value.",
+                )
         if not cell_values_match(self.editor_text, self.intended):
-            typed = self._dispatch(
-                "type",
-                {
-                    "do": "type",
-                    "text": self.intended,
-                    "observation": self.latest_observation,
-                    "table_row": self.table_row,
-                    "table_col": self.table_col,
-                },
-            )
+            typed = self._replace_editor_text()
             if typed:
                 return typed
-            observed = self._observe()
-            if observed:
-                return observed
-            if not self.editor_open or not cell_values_match(self.editor_text, self.intended):
-                return self._result(
-                    "dispatched_unverified",
-                    detail="The typed editor text was not independently verified.",
-                )
         committed = self._dispatch(
             "key",
             {
@@ -221,6 +206,95 @@ class CellEnterTransaction:
         if not self.editor_open:
             self.editor_owned = False
         return ""
+
+    def _editor_matches_intended(self) -> bool:
+        return bool(self.editor_open) and (
+            self.editor_text == self.intended or cell_values_match(self.editor_text, self.intended)
+        )
+
+    def _select_all_editor_text(self) -> str:
+        selected = self._dispatch(
+            "key",
+            {
+                "do": "key",
+                "key": "cmd+a",
+                "observation": self.latest_observation,
+                "table_row": self.table_row,
+                "table_col": self.table_col,
+            },
+        )
+        if selected and "outcome: not_started" in selected:
+            return selected
+        observed = self._observe()
+        if observed:
+            return observed
+        if not self.editor_open or self.editor_col != self.table_col or not self.editor_owned:
+            return self._result(
+                "dispatched_unverified",
+                detail="Select-all did not leave the owned target editor independently open.",
+            )
+        return ""
+
+    def _type_into_editor(self, text: str) -> str:
+        return self._dispatch(
+            "type",
+            {
+                "do": "type",
+                "text": text,
+                "observation": self.latest_observation,
+                "table_row": self.table_row,
+                "table_col": self.table_col,
+            },
+        )
+
+    def _replace_editor_text(self) -> str:
+        if self.editor_text:
+            selected = self._select_all_editor_text()
+            if selected:
+                return selected
+        typed = self._type_into_editor(self.intended)
+        if typed and "outcome: not_started" in typed:
+            return typed
+        observed = self._observe()
+        if observed:
+            return observed
+        if self._editor_matches_intended():
+            return ""
+        recovered = self._recover_incomplete_type()
+        if recovered:
+            return recovered
+        if not self._editor_matches_intended():
+            return self._result(
+                "dispatched_unverified",
+                detail="The typed editor text was not independently verified.",
+            )
+        return ""
+
+    def _recover_incomplete_type(self) -> str:
+        if not self.editor_open or self.editor_col != self.table_col or not self.editor_owned:
+            return self._result(
+                "unknown",
+                detail="Incomplete type delivery could not be recovered because the owned editor was not independently observed.",
+            )
+        if self.editor_text and self.intended.startswith(self.editor_text) and self.editor_text != self.intended:
+            typed = self._type_into_editor(self.intended[len(self.editor_text) :])
+        else:
+            if self.editor_text:
+                selected = self._select_all_editor_text()
+                if selected:
+                    return selected
+            typed = self._type_into_editor(self.intended)
+        if typed and "outcome: not_started" in typed:
+            return typed
+        observed = self._observe()
+        if observed:
+            return observed
+        if self._editor_matches_intended():
+            return ""
+        return self._result(
+            "dispatched_unverified",
+            detail="Bounded type recovery did not independently verify the entire editor text.",
+        )
 
     def _dispatch(self, _kind: str, arguments: dict[str, Any]) -> str:
         reply = self.downstream.handle("act", arguments)

@@ -35,6 +35,10 @@ BUILTIN_DATE_FORMATS = {
     58: "m/d/yy",
 }
 BUILTIN_TIME_FORMATS = frozenset({18, 19, 20, 21, 32, 33, 34, 35, 45, 46, 47})
+BUILTIN_PERCENT_FORMATS = {
+    9: "0%",
+    10: "0.00%",
+}
 
 
 class SavedDateError(ValueError):
@@ -183,6 +187,8 @@ def _style_formats(archive: zipfile.ZipFile) -> list[str]:
             formats.append(BUILTIN_DATE_FORMATS[fmt_id])
         elif fmt_id in BUILTIN_TIME_FORMATS:
             formats.append("h:mm:ss")
+        elif fmt_id in BUILTIN_PERCENT_FORMATS:
+            formats.append(BUILTIN_PERCENT_FORMATS[fmt_id])
         elif fmt_id == 0:
             formats.append("General")
         else:

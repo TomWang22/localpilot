@@ -57,14 +57,14 @@ class FakeDesktop:
         self.opened.append(str(path))
         self.closed = False
         title = self.window_title or path.stem
-        self.windows = [
-            {
-                "app": "Numbers",
-                "pid": "4242",
-                "window_id": "9001",
-                "title": title,
-            }
-        ]
+        opened = {
+            "app": "Numbers",
+            "pid": "4242",
+            "window_id": "9001",
+            "title": title,
+        }
+        existing = [item for item in self.windows if item.get("window_id") != "9001"]
+        self.windows = existing + [opened]
 
     def list_windows(self, app: str) -> list[dict[str, str]]:
         if self.list_error:
@@ -113,6 +113,8 @@ class FakeDesktop:
             self.editor_text = self.committed_b
         elif do == "type":
             self.editor_text = str(arguments.get("text") or "")
+        elif do == "key" and str(arguments.get("key") or "") == "cmd+a":
+            pass
         elif do == "key" and str(arguments.get("key") or "") == "return":
             self.committed_b = self.editor_text
             self.editor_open = False
@@ -170,6 +172,44 @@ class DocumentLifecycleTests(unittest.TestCase):
         self.assertEqual(binding["pid"], "4242")
         self.assertEqual(self.lifecycle.binding["title"], "Capability-Register")
 
+    def test_open_does_not_bind_unrelated_restored_window_by_substring(self) -> None:
+        self.desktop.window_title = "Capability-Register 2"
+        self.desktop.closed = False
+        self.desktop.windows = [
+            {
+                "app": "Numbers",
+                "pid": "1111",
+                "window_id": "7001",
+                "title": "Capability-Register-WORKING",
+            }
+        ]
+        binding = self.lifecycle.open_document("documents/Capability-Register.xlsx")
+        self.assertEqual(binding["title"], "Capability-Register 2")
+        self.assertEqual(binding["window_id"], "9001")
+        self.assertNotEqual(binding["window_id"], "7001")
+
+    def test_open_refuses_to_bind_only_a_substring_restored_window(self) -> None:
+        self.desktop.window_title = "Capability-Register-WORKING"
+        with self.assertRaises(Exception) as raised:
+            self.lifecycle.open_document("documents/Capability-Register.xlsx")
+        self.assertIn("No matching application window was found after open.", str(raised.exception))
+        self.assertIsNone(self.lifecycle.binding)
+
+    def test_open_binds_numbers_duplicate_title_for_the_opened_workbook(self) -> None:
+        self.desktop.window_title = "Capability-Register 2"
+        self.desktop.closed = False
+        self.desktop.windows = [
+            {
+                "app": "Numbers",
+                "pid": "1111",
+                "window_id": "7001",
+                "title": "Capability-Register-WORKING",
+            }
+        ]
+        binding = self.lifecycle.open_document("documents/Capability-Register.xlsx")
+        self.assertEqual(binding["title"], "Capability-Register 2")
+        self.assertEqual(binding["window_id"], "9001")
+
     def test_refuses_to_open_unauthorized_document(self) -> None:
         with self.assertRaises(PermissionError):
             self.lifecycle.open_document(str(self.unauthorized / "Other.xlsx"))
@@ -209,6 +249,95 @@ class DocumentLifecycleTests(unittest.TestCase):
         self.assertEqual(self.desktop.committed_b, "4")
         actions = [args.get("do") for name, args in self.desktop.calls if name == "act"]
         self.assertEqual(actions, ["double_click", "type", "key"])
+
+    def test_enter_cell_observes_and_authorizes_internally(self) -> None:
+        self.lifecycle.open_document("documents/Capability-Register.xlsx")
+        reply = self.lifecycle.enter_cell(table_row="2", table_col="B", value="4")
+        self.assertIn("outcome: verified_success", reply)
+        self.assertEqual(self.desktop.committed_b, "4")
+        observe_calls = [args for name, args in self.desktop.calls if name == "observe"]
+        self.assertTrue(observe_calls)
+        self.assertEqual(observe_calls[0]["within"], "AXTable")
+        self.assertEqual(observe_calls[0]["rows"], "2")
+
+    def test_enter_cell_still_refuses_header_row(self) -> None:
+        self.lifecycle.open_document("documents/Capability-Register.xlsx")
+        with self.assertRaises(PermissionError):
+            self.lifecycle.enter_cell(table_row="1", table_col="B", value="quantity")
+        self.assertEqual(self.desktop.committed_b, "")
+
+    def test_observe_and_export_follow_title_change_of_the_bound_window(self) -> None:
+        self.desktop.window_title = "Capability-Register 2"
+        binding = self.lifecycle.open_document("documents/Capability-Register.xlsx")
+        self.assertEqual(binding["window_id"], "9001")
+        self.assertEqual(binding["title"], "Capability-Register 2")
+        for item in self.desktop.windows:
+            if item.get("window_id") == "9001":
+                item["title"] = "Untitled 2"
+        reply = self.lifecycle.observe(rows="1")
+        self.assertIn("outcome: verified_success", reply)
+        observe_calls = [args for name, args in self.desktop.calls if name == "observe"]
+        self.assertEqual(observe_calls[-1]["window"], "Untitled 2")
+        self.assertEqual(self.lifecycle.binding["window_id"], "9001")
+        self.assertEqual(self.lifecycle.binding["title"], "Untitled 2")
+
+        def runner(document_name: str, destination: Path) -> None:
+            self.assertEqual(document_name, "Untitled 2")
+            write_xlsx(destination, [HEADERS, ["widget", "4", ""]])
+
+        self.lifecycle.export_runner = runner
+        result = self.lifecycle.export()
+        self.assertTrue(result.ok)
+
+    def test_title_change_does_not_rebind_a_different_window(self) -> None:
+        self.lifecycle.open_document("documents/Capability-Register.xlsx")
+        self.desktop.windows = [
+            {
+                "app": "Numbers",
+                "pid": "1111",
+                "window_id": "7001",
+                "title": "Capability-Register-WORKING",
+            },
+            {
+                "app": "Numbers",
+                "pid": "4242",
+                "window_id": "9002",
+                "title": "Untitled 2",
+            },
+        ]
+        with self.assertRaises(Exception) as raised:
+            self.lifecycle.observe(rows="1")
+        self.assertIn("bound", str(raised.exception).lower())
+        self.assertEqual(self.lifecycle.binding["window_id"], "9001")
+
+    def test_unplanned_overwrite_of_an_occupied_cell_is_refused(self) -> None:
+        self.lifecycle.open_document("documents/Capability-Register.xlsx")
+        first = self.lifecycle.enter_cell(table_row="2", table_col="B", value="4")
+        self.assertIn("outcome: verified_success", first)
+        refused = self.lifecycle.enter_cell(table_row="2", table_col="B", value="9")
+        self.assertIn("outcome: not_started", refused)
+        self.assertIn("already contains a different committed value", refused)
+        self.assertEqual(self.desktop.committed_b, "4")
+
+    def test_planned_overwrite_of_an_occupied_cell_is_allowed(self) -> None:
+        self.lifecycle.open_document("documents/Capability-Register.xlsx")
+        first = self.lifecycle.enter_cell(table_row="2", table_col="B", value="4")
+        self.assertIn("outcome: verified_success", first)
+        updated = self.lifecycle.enter_cell(
+            table_row="2",
+            table_col="B",
+            value="9",
+            allow_overwrite=True,
+        )
+        self.assertIn("outcome: verified_success", updated)
+        self.assertEqual(self.desktop.committed_b, "9")
+
+    def test_open_does_not_bind_an_untitled_window(self) -> None:
+        self.desktop.window_title = "Untitled 2"
+        with self.assertRaises(Exception) as raised:
+            self.lifecycle.open_document("documents/Capability-Register.xlsx")
+        self.assertIn("No matching application window was found after open.", str(raised.exception))
+        self.assertIsNone(self.lifecycle.binding)
 
     def test_controlled_export_and_independent_verification(self) -> None:
         self.lifecycle.open_document("documents/Capability-Register.xlsx")

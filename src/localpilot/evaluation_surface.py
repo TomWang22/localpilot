@@ -73,7 +73,6 @@ class EvaluationSurface:
             if name == "document_observe":
                 return self.lifecycle.observe(
                     rows=str(args.get("rows") or "") or None,
-                    within=str(args.get("within") or "AXTable"),
                 )
             if name == "document_authorize_target":
                 target = self.lifecycle.authorize_target(

@@ -8,6 +8,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 ALLOWED_ACTIONS = {"preserve", "enter", "leave_blank"}
+ALLOWED_OPERATIONS = {"skip", "insert", "update", "correct"}
 ALLOWED_COLS = tuple(chr(ord("A") + index) for index in range(17))
 CONTROL_RE = re.compile(r"[\x00-\x1f\x7f]")
 FENCE_RE = re.compile(r"```(?:json)?\s*(\{.*?\})\s*```", re.DOTALL)
@@ -206,4 +207,97 @@ def validate_plan(
             reasons.append(f"Cell {expected_col} leave_blank requires an empty value.")
         elif action == "enter" and literal == "":
             reasons.append(f"Cell {expected_col} enter requires a literal value.")
+    return PlanValidation(ok=not reasons, plan=dict(payload), reasons=reasons)
+
+
+def record_plan_schema_text(*, source: str, window: str) -> str:
+    return (
+        "Return one JSON object with keys skill, source, window, table_row, operation, and cells. "
+        "skill must be the string onboarding-register. "
+        f"source must be the string {source}. "
+        f"window must be the current bound window title {window}. "
+        "table_row must be the spreadsheet row chosen from the observed workbook. "
+        "operation must be skip, insert, update, or correct. "
+        "cells must be an array of 17 objects in column order A through Q. "
+        "Each cell object requires string keys table_col, header, value, and action. "
+        "table_col must be A through Q in order. "
+        "header must equal the independently observed header for that column. "
+        "value must be a string. "
+        "action must be preserve, enter, or leave_blank. "
+        "preserve must repeat the independently observed cell value. "
+        "leave_blank requires value \"\" and may be used only for an empty observed cell. "
+        "enter requires a non-empty value supported by the extracted source facts. "
+        "Do not invent values. Do not wrap the object in another key."
+    )
+
+
+def validate_record_plan(
+    payload: dict[str, Any],
+    *,
+    observed_headers: list[str],
+    observed_row: dict[str, str],
+    expected_source: str,
+    expected_window: str,
+    header_row: str = "1",
+) -> PlanValidation:
+    reasons: list[str] = []
+    if not isinstance(payload, dict):
+        return PlanValidation(ok=False, reasons=["Plan must be a JSON object."])
+    if payload.get("skill") != "onboarding-register":
+        reasons.append("Plan skill must be onboarding-register.")
+    if str(payload.get("source") or "") != expected_source:
+        reasons.append("Plan source does not match the current source message.")
+    if str(payload.get("window") or "") != expected_window:
+        reasons.append("Plan window does not match the bound document.")
+    table_row = str(payload.get("table_row") or "")
+    if not table_row.isdigit() or table_row == str(header_row):
+        reasons.append("Plan table_row must be a data row chosen from the observed workbook.")
+    operation = str(payload.get("operation") or "")
+    if operation not in ALLOWED_OPERATIONS:
+        reasons.append("Plan operation is not allowed.")
+    cells = payload.get("cells")
+    if not isinstance(cells, list) or len(cells) != 17:
+        reasons.append("Plan must contain 17 cells.")
+        return PlanValidation(ok=False, plan=dict(payload), reasons=reasons)
+    if len(observed_headers) != 17:
+        reasons.append("Observed headers must cover 17 columns.")
+    observed = {str(key): str(value or "") for key, value in (observed_row or {}).items()}
+    occupied = any(observed.get(col) for col in ALLOWED_COLS)
+    if operation == "insert" and occupied:
+        reasons.append("Insert requires an empty observed row.")
+    if operation in {"update", "correct"} and not occupied:
+        reasons.append("Update or correct requires an occupied observed row.")
+    seen: set[str] = set()
+    for index, cell in enumerate(cells):
+        expected_col = ALLOWED_COLS[index]
+        expected_header = observed_headers[index] if index < len(observed_headers) else ""
+        if not isinstance(cell, dict):
+            reasons.append(f"Cell {expected_col} is not an object.")
+            continue
+        col = str(cell.get("table_col") or "")
+        header = str(cell.get("header") or "")
+        action = str(cell.get("action") or "")
+        value = cell.get("value")
+        if col != expected_col or col in seen:
+            reasons.append(f"Cell column {col!r} is not the allowed column {expected_col}.")
+        seen.add(col)
+        if header != expected_header:
+            reasons.append(f"Cell {expected_col} header does not match the observed header.")
+        if action not in ALLOWED_ACTIONS:
+            reasons.append(f"Cell {expected_col} action is not allowed.")
+        literal = _literal_value(value)
+        if literal is None:
+            reasons.append(f"Cell {expected_col} value is not a permitted literal.")
+            continue
+        current = observed.get(expected_col, "")
+        if action == "preserve" and literal != current:
+            reasons.append(f"Cell {expected_col} preserve value does not match the observed cell.")
+        elif action == "leave_blank" and literal != "":
+            reasons.append(f"Cell {expected_col} leave_blank requires an empty value.")
+        elif action == "leave_blank" and current:
+            reasons.append(f"Cell {expected_col} cannot leave blank an occupied cell.")
+        elif action == "enter" and literal == "":
+            reasons.append(f"Cell {expected_col} enter requires a literal value.")
+        if operation == "skip" and action == "enter":
+            reasons.append("A skip plan cannot enter cell values.")
     return PlanValidation(ok=not reasons, plan=dict(payload), reasons=reasons)

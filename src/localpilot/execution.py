@@ -8,6 +8,8 @@ from __future__ import annotations
 
 from typing import Any
 
+from localpilot.extract import parse_date_value
+
 
 def pending_enter_cells(
     plan: dict[str, Any] | None,
@@ -34,7 +36,10 @@ def cell_values_match(actual: str, expected: str) -> bool:
     try:
         return float(left) == float(right)
     except (TypeError, ValueError):
-        return False
+        pass
+    left_date = parse_date_value(left)
+    right_date = parse_date_value(right)
+    return left_date is not None and right_date is not None and left_date == right_date
 
 
 def cell_entry_prompt(

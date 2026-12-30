@@ -54,13 +54,16 @@ def write_typed_xlsx(
     SubElement(sheets, "sheet", name="Register", sheetId="1")
 
     styles = Element("styleSheet", xmlns=NS)
-    num_fmts = SubElement(styles, "numFmts", count="2")
+    num_fmts = SubElement(styles, "numFmts", count="3")
     SubElement(num_fmts, "numFmt", numFmtId="0", formatCode="General")
     SubElement(num_fmts, "numFmt", numFmtId=date_num_fmt_id, formatCode=date_format)
-    cell_xfs = SubElement(styles, "cellXfs", count="3")
+    SubElement(num_fmts, "numFmt", numFmtId="165", formatCode="0%")
+    cell_xfs = SubElement(styles, "cellXfs", count="5")
     SubElement(cell_xfs, "xf", numFmtId="0")
     SubElement(cell_xfs, "xf", numFmtId=date_num_fmt_id, applyNumberFormat="1")
     SubElement(cell_xfs, "xf", numFmtId="0", applyNumberFormat="1")
+    SubElement(cell_xfs, "xf", numFmtId="165", applyNumberFormat="1")
+    SubElement(cell_xfs, "xf", numFmtId="9", applyNumberFormat="1")
 
     sheet = Element("worksheet", xmlns=NS)
     data = SubElement(sheet, "sheetData")

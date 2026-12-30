@@ -121,6 +121,8 @@ class FakeGui:
         if do == "type":
             self.editor_text = str(arguments.get("text") or "")
             return
+        if do == "key" and str(arguments.get("key") or "") == "cmd+a":
+            return
         if do == "key" and str(arguments.get("key") or "") == "return":
             if self.editor_open:
                 self.committed = self.editor_text
@@ -149,6 +151,38 @@ def dispatched_actions(gui: FakeGui) -> list[str]:
         else:
             actions.append(str(args.get("do") or ""))
     return actions
+
+
+class AppendGui(FakeGui):
+    """Occupied Numbers editors insert typed text unless the existing content is selected."""
+
+    def __init__(self, **kwargs) -> None:
+        super().__init__(**kwargs)
+        self.selected_all = False
+        self.type_plan: list[str] = []
+
+    def _apply(self, do: str, arguments: dict) -> None:
+        if do == "double_click":
+            super()._apply(do, arguments)
+            self.selected_all = False
+            return
+        if do == "key" and str(arguments.get("key") or "") == "cmd+a":
+            self.selected_all = True
+            return
+        if do == "type":
+            text = str(arguments.get("text") or "")
+            planned = self.type_plan.pop(0) if self.type_plan else "replace_or_append"
+            if planned == "prefix":
+                self.editor_text = text[:7]
+                self.selected_all = False
+                return
+            if self.selected_all or not self.editor_text:
+                self.editor_text = text
+            else:
+                self.editor_text = self.editor_text + text
+            self.selected_all = False
+            return
+        super()._apply(do, arguments)
 
 
 class EnterCellTransactionTests(unittest.TestCase):
@@ -265,6 +299,85 @@ class EnterCellTransactionTests(unittest.TestCase):
         self.assertEqual(dispatched_actions(gui).count("key:return"), 1)
         self.assertTrue(gui.editor_open)
         self.assertEqual(gui.committed, "")
+
+    def test_occupied_overwrite_selects_all_before_typing_the_replacement(self) -> None:
+        gui = AppendGui(committed="72000")
+        target = {
+            "action": "enter",
+            "table_col": "B",
+            "table_row": "3",
+            "value": "74500",
+            "allow_overwrite": True,
+        }
+        reply = make_transaction(gui, target).enter_cell(
+            {"table_row": "3", "table_col": "B", "value": "74500"}
+        )
+        self.assertIn("outcome: verified_success", reply)
+        self.assertEqual(gui.committed, "74500")
+        self.assertEqual(
+            dispatched_actions(gui),
+            ["double_click", "key:cmd+a", "type", "key:return"],
+        )
+
+    def test_occupied_overwrite_does_not_commit_concatenated_editor_text(self) -> None:
+        gui = AppendGui(committed="72000")
+        target = {
+            "action": "enter",
+            "table_col": "B",
+            "table_row": "3",
+            "value": "74500",
+            "allow_overwrite": True,
+        }
+        reply = make_transaction(gui, target).enter_cell(
+            {"table_row": "3", "table_col": "B", "value": "74500"}
+        )
+        self.assertNotEqual(gui.committed, "7200074500")
+        self.assertNotIn("7200074500", reply)
+        self.assertEqual(gui.committed, "74500")
+
+    def test_incomplete_type_recovers_the_remaining_suffix_within_the_same_lease(self) -> None:
+        gui = AppendGui(committed="EVAL-003")
+        gui.type_plan = ["prefix", "replace_or_append"]
+        target = {
+            "action": "enter",
+            "table_col": "B",
+            "table_row": "3",
+            "value": "EVAL-001",
+            "allow_overwrite": True,
+        }
+        original_handle = gui.handle
+
+        def handle(name: str, arguments: dict) -> str:
+            if name == "act" and arguments.get("do") == "type" and gui.type_plan[:1] == ["replace_or_append"] and gui.editor_text == "EVAL-00":
+                gui.calls.append((name, dict(arguments)))
+                gui.editor_text = gui.editor_text + str(arguments.get("text") or "")
+                gui.type_plan.pop(0)
+                return "operation_id: op-type\noutcome: verified_success\ntype dispatched: yes\n"
+            reply = original_handle(name, arguments)
+            if name == "act" and arguments.get("do") == "type" and gui.editor_text == "EVAL-00":
+                return (
+                    "operation_id: op-type\n"
+                    "outcome: unknown\n"
+                    "type failed: type_text incomplete: delivered 7 of 8 character(s)\n"
+                )
+            return reply
+
+        gui.handle = handle  # type: ignore[method-assign]
+        reply = make_transaction(gui, target).enter_cell(
+            {"table_row": "3", "table_col": "B", "value": "EVAL-001"}
+        )
+        self.assertIn("outcome: verified_success", reply)
+        self.assertEqual(gui.committed, "EVAL-001")
+        self.assertGreaterEqual(dispatched_actions(gui).count("type"), 2)
+        self.assertEqual(dispatched_actions(gui)[-1], "key:return")
+
+    def test_empty_insert_does_not_require_select_all(self) -> None:
+        gui = FakeGui()
+        reply = make_transaction(gui).enter_cell(
+            {"table_row": "3", "table_col": "B", "value": "E-1408"}
+        )
+        self.assertIn("outcome: verified_success", reply)
+        self.assertNotIn("key:cmd+a", dispatched_actions(gui))
 
     def test_editor_text_is_not_treated_as_a_committed_cell_value(self) -> None:
         text = observation(observation_id="s00000087", editor_open=True, editor_text="E-1408")

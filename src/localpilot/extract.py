@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import re
 from dataclasses import dataclass, field
+from datetime import datetime
 from typing import Any
 
 FACT_FIELDS = (
@@ -69,11 +70,31 @@ COMPENSATION_GUIDANCE = (
     "If one form is stated, mark the other compensation amount inapplicable. "
     "Do not invent a compensation form."
 )
+LINE_REF_RE = re.compile(
+    r"^(?:L|lines?\s+)(\d+)(?:\s*[-:]\s*(?:L|lines?\s+)?(\d+))?(?:\s*:\s*(.*))?$",
+    re.IGNORECASE,
+)
 IDENTIFIER_PROVENANCE = {
     "owner": "controller",
     "source": "ingestion_metadata",
     "origin": "message_identity",
 }
+TEACHING_SOURCE = "teaching/TEACH-002.txt"
+DATE_TOKEN_RE = re.compile(
+    r"\b(?:\d{4}-\d{2}-\d{2}|\d{1,2} [A-Za-z]{3,9} \d{4}|[A-Za-z]{3,9} \d{1,2},? \d{4})\b"
+)
+DATE_FORMATS = (
+    "%Y-%m-%d",
+    "%d %b %Y",
+    "%d %B %Y",
+    "%b %d %Y",
+    "%B %d %Y",
+    "%b %d, %Y",
+    "%B %d, %Y",
+    "%d %b %y",
+    "%d %B %y",
+)
+NON_NUMERIC_RE = re.compile(r"[^0-9.]")
 
 
 @dataclass
@@ -92,17 +113,19 @@ class AssemblyResult:
     reasons: list[str] = field(default_factory=list)
 
 
-def extraction_schema_text() -> str:
+def extraction_schema_text(*, source: str = TEACHING_SOURCE) -> str:
     fields = ", ".join(MODEL_FACT_FIELDS)
     return (
         "Return one JSON object with keys skill, source, and facts. "
         "skill must be the string onboarding-register. "
-        "source must be the string teaching/TEACH-002.txt. "
+        f"source must be the string {source}. "
         "facts must be an array of 16 objects, one for each field: "
         f"{fields}. "
         "Each fact object requires string keys field, status, value, and evidence. "
         "status must be present, missing, or inapplicable. "
-        "A present fact requires a non-empty string value and evidence quoted from the teaching message. "
+        "A present fact requires a non-empty string value and source evidence. "
+        "Evidence may be a source line reference such as L3, a span such as L3-L4, "
+        "a numbered-line citation such as L3: <that line's text>, or a quote from that source. "
         "A missing or inapplicable fact requires an empty string value. "
         "Evidence matching ignores only whitespace differences. "
         "Do not wrap the object in another key. "
@@ -114,7 +137,51 @@ def normalize_whitespace(text: str) -> str:
     return WHITESPACE_RE.sub(" ", text or "").strip()
 
 
+def numbered_source_text(source_text: str) -> str:
+    lines = (source_text or "").splitlines()
+    return "\n".join(f"L{index}: {line}" for index, line in enumerate(lines, start=1))
+
+
+def is_evidence_reference(evidence: str) -> bool:
+    return bool(LINE_REF_RE.fullmatch((evidence or "").strip()))
+
+
+def resolve_evidence_reference(evidence: str, source_text: str) -> str:
+    match = LINE_REF_RE.fullmatch((evidence or "").strip())
+    if not match:
+        return ""
+    start = int(match.group(1))
+    end = int(match.group(2) or start)
+    copied = match.group(3)
+    lines = (source_text or "").splitlines()
+    if start < 1 or end < start or end > len(lines):
+        return ""
+    resolved = "\n".join(lines[start - 1 : end])
+    if copied is not None and copied.strip():
+        needle = normalize_whitespace(copied)
+        if needle not in normalize_whitespace(resolved):
+            if match.group(2) is not None:
+                return ""
+            expanded = ""
+            for span_end in range(start, len(lines) + 1):
+                candidate = "\n".join(lines[start - 1 : span_end])
+                if needle in normalize_whitespace(candidate):
+                    expanded = candidate
+                    break
+            if not expanded:
+                return ""
+            resolved = expanded
+    return resolved
+
+
+def resolved_evidence_text(evidence: str, source_text: str) -> str:
+    resolved = resolve_evidence_reference(evidence, source_text)
+    return resolved if resolved else (evidence or "")
+
+
 def evidence_in_source(evidence: str, source_text: str) -> bool:
+    if is_evidence_reference(evidence):
+        return bool(resolve_evidence_reference(evidence, source_text))
     needle = normalize_whitespace(evidence)
     haystack = normalize_whitespace(source_text)
     return bool(needle) and needle in haystack
@@ -152,9 +219,69 @@ def extract_extraction(text: str) -> dict[str, Any]:
 def compensation_evidence_supports(category: str, evidence: str) -> bool:
     text = normalize_whitespace(evidence).lower()
     if category == "hourly":
-        return "per hour" in text or "hourly" in text
+        return (
+            "per hour" in text
+            or "hourly" in text
+            or "/hour" in text
+            or "/hr" in text
+        )
     if category == "salary":
-        return "salary" in text
+        return "salary" in text or "per year" in text or "annual" in text
+    return False
+
+
+def parse_date_value(text: str):
+    cleaned = normalize_whitespace(text).replace(",", "")
+    for fmt in DATE_FORMATS:
+        try:
+            return datetime.strptime(cleaned, fmt).date()
+        except ValueError:
+            continue
+    return None
+
+
+def dates_in_text(text: str) -> list:
+    found = []
+    for match in DATE_TOKEN_RE.finditer(text or ""):
+        parsed = parse_date_value(match.group(0))
+        if parsed is not None:
+            found.append(parsed)
+    parsed_whole = parse_date_value(text or "")
+    if parsed_whole is not None:
+        found.append(parsed_whole)
+    return found
+
+
+def numeric_core(text: str) -> str:
+    return NON_NUMERIC_RE.sub("", (text or "").replace(",", ""))
+
+
+def value_supported_by_source(
+    field_name: str,
+    value: str,
+    evidence: str,
+    source_text: str,
+) -> bool:
+    needle = normalize_whitespace(value)
+    referenced = is_evidence_reference(evidence)
+    support_text = resolved_evidence_text(evidence, source_text) if referenced else source_text
+    haystack = normalize_whitespace(support_text)
+    if needle and needle.lower() in haystack.lower():
+        return True
+    if field_name == "compensation_basis":
+        category = needle.lower()
+        return category in SUPPORTED_COMPENSATION_CATEGORIES and compensation_evidence_supports(
+            category, resolved_evidence_text(evidence, source_text) or support_text
+        )
+    if field_name == "start_date":
+        parsed = parse_date_value(value)
+        if parsed is not None and parsed in dates_in_text(resolved_evidence_text(evidence, source_text)) + dates_in_text(
+            support_text
+        ):
+            return True
+    digits = numeric_core(value)
+    if digits and digits in numeric_core(support_text):
+        return True
     return False
 
 
@@ -235,6 +362,8 @@ def assemble_extraction(
     *,
     source_text: str,
     message_identity: str,
+    expected_source: str = TEACHING_SOURCE,
+    require_value_grounding: bool = False,
 ) -> AssemblyResult:
     raw = _copy_payload(payload if isinstance(payload, dict) else {})
     reasons: list[str] = []
@@ -282,6 +411,8 @@ def assemble_extraction(
         assembled,
         source_text=source_text,
         message_identity=message_identity,
+        expected_source=expected_source,
+        require_value_grounding=require_value_grounding,
     )
     return AssemblyResult(
         ok=validated.ok,
@@ -297,14 +428,16 @@ def validate_extraction(
     *,
     source_text: str,
     message_identity: str = "",
+    expected_source: str = TEACHING_SOURCE,
+    require_value_grounding: bool = False,
 ) -> ExtractionValidation:
     reasons: list[str] = []
     if not isinstance(payload, dict):
         return ExtractionValidation(ok=False, reasons=["Extraction must be a JSON object."])
     if payload.get("skill") != "onboarding-register":
         reasons.append("Extraction skill must be onboarding-register.")
-    if payload.get("source") != "teaching/TEACH-002.txt":
-        reasons.append("Extraction source must be teaching/TEACH-002.txt.")
+    if payload.get("source") != expected_source:
+        reasons.append(f"Extraction source must be {expected_source}.")
     facts = payload.get("facts")
     if not isinstance(facts, list) or len(facts) != len(FACT_FIELDS):
         reasons.append("Extraction must contain 17 facts.")
@@ -346,6 +479,13 @@ def validate_extraction(
                 reasons.append(f"Fact {expected} present requires a non-empty value.")
             if not controller_owned and (not evidence or not evidence_in_source(evidence, source)):
                 reasons.append(f"Fact {expected} evidence was not found in the teaching message.")
+            if (
+                require_value_grounding
+                and not controller_owned
+                and value
+                and not value_supported_by_source(expected, value, evidence, source)
+            ):
+                reasons.append(f"Fact {expected} value is not supported by the source message.")
             if (
                 expected == "source_email_identifier"
                 and message_identity
@@ -441,4 +581,62 @@ def check_plan_consistency(plan: dict[str, Any], extraction: dict[str, Any]) -> 
                 reasons.append(f"Cell {col} is inconsistent with extracted blank fact {field_name}.")
         else:
             reasons.append(f"Extracted fact {field_name} has no usable status.")
+    return reasons
+
+
+def check_record_plan_consistency(
+    plan: dict[str, Any],
+    extraction: dict[str, Any],
+    *,
+    observed_row: dict[str, str],
+) -> list[str]:
+    reasons: list[str] = []
+    facts = facts_by_field(extraction)
+    cells = plan.get("cells") if isinstance(plan, dict) else None
+    if not isinstance(cells, list):
+        return ["Plan cells are required for consistency checking."]
+    operation = str(plan.get("operation") or "")
+    observed = {str(key): str(value or "") for key, value in (observed_row or {}).items()}
+    entered_fields: set[str] = set()
+    for cell in cells:
+        if not isinstance(cell, dict):
+            reasons.append("A plan cell is not an object.")
+            continue
+        header = str(cell.get("header") or "")
+        field_name = HEADER_TO_FIELD.get(header)
+        col = str(cell.get("table_col") or "")
+        action = str(cell.get("action") or "")
+        value = str(cell.get("value") or "")
+        current = observed.get(col, "")
+        if action == "preserve":
+            if value != current:
+                reasons.append(f"Cell {col} preserve value does not match the observed cell.")
+            continue
+        if action == "leave_blank":
+            if value != "":
+                reasons.append(f"Cell {col} leave_blank requires an empty value.")
+            if current:
+                reasons.append(f"Cell {col} cannot leave blank an occupied cell.")
+            continue
+        if action != "enter":
+            reasons.append(f"Cell {col} action is not allowed.")
+            continue
+        if not field_name or field_name not in facts:
+            reasons.append(f"Plan header {header!r} has no extracted fact.")
+            continue
+        fact = facts[field_name]
+        expected = str(fact.get("value") or "")
+        status = str(fact.get("status") or "")
+        if status != "present" or value != expected:
+            reasons.append(f"Cell {col} value is not supported by extracted fact {field_name}.")
+        else:
+            entered_fields.add(field_name)
+    if operation == "skip":
+        if any(str(cell.get("action") or "") == "enter" for cell in cells if isinstance(cell, dict)):
+            reasons.append("A skip plan cannot enter cell values.")
+        return reasons
+    if operation == "insert":
+        for field_name, fact in facts.items():
+            if str(fact.get("status") or "") == "present" and field_name not in entered_fields:
+                reasons.append(f"Insert plan is missing extracted fact {field_name}.")
     return reasons

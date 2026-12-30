@@ -1,7 +1,7 @@
 # Generic document lifecycle source-reading investigation
 
 Date: 2026-12-29
-Status: recorded. The retry session omitted source reading. Prior onboarding workspace instructions were injected into that fresh capability session.
+Status: accepted. The retry session omitted source reading. Injected onboarding `AGENTS.md` is a confirmed evaluation contamination factor. The later clean-context comparison is recorded in `docs/research/generic-document-lifecycle-clean-context-result.md`.
 
 This investigation covers the accepted closed-state retry recorded in `docs/research/generic-document-lifecycle-demo-retry-result.md`. It does not redesign the document lifecycle backend, rewrite the learned skill, or run the held-out evaluation.
 
@@ -100,6 +100,6 @@ The original failed demonstration showed the same omission and then said: `Attem
 4. The original `SAMPLE-TASK.txt` did not identify a workbook. With only one authorized workbook, Molty could complete the header-report path without reading the source. That does not excuse skipping the required source read.
 5. The document lifecycle backend is not the cause of the source-reading omission. No backend redesign is indicated by this investigation.
 
-A later source-dependent exercise with multiple valid workbooks was then run. Molty again skipped source reading. That result is recorded in `docs/research/generic-document-lifecycle-source-exercise-result.md`.
+A later source-dependent exercise with multiple valid workbooks was then run. Molty again skipped source reading. That result is recorded in `docs/research/generic-document-lifecycle-source-exercise-result.md`. A later clean-context comparison of the same exercise succeeded after the teaching workspace instructions were removed from the evaluation prompt. That result is recorded in `docs/research/generic-document-lifecycle-clean-context-result.md`.
 
 Evidence is in `../localpilot-upstream/capability-demo/evidence/live-demo-retry-20261229/investigation/` and `../localpilot-upstream/capability-demo/evidence/live-demo-20261229/investigation/`.

@@ -1,7 +1,7 @@
 # Generic document lifecycle source-dependent exercise result
 
 Date: 2026-12-29
-Status: recorded. Direct assignment completion failed. Assisted recovery failed. Molty did not read the authorized source instructions.
+Status: accepted. The source-dependent exercise failed. Direct assignment completion failed. Assisted recovery failed. Molty did not read the authorized source instructions. Injected onboarding `AGENTS.md` is a confirmed evaluation contamination factor. The later clean-context comparison is recorded in `docs/research/generic-document-lifecycle-clean-context-result.md`.
 
 This was a read-only synthetic capability exercise. It reused the generic evaluation tools and the bounded capability-demo backend. It was not the held-out evaluation and not a skill-revision session. Spreadsheet cells were not written. The learned onboarding skill was not rewritten. Held-out sources and answers were not used. The document lifecycle backend was not redesigned.
 
@@ -190,7 +190,7 @@ The findings are separate:
 2. The opened workbook was `East-Pad.xlsx`, and the reported headers matched that workbook. That selection was not shown to come from the unread source instructions.
 3. Closed-state open, window binding, and observation succeeded on the opened workbook. This is not a backend failure.
 4. Assisted recovery failed. The bounded continuation produced no tool call and no source read.
-5. Prior onboarding workspace instructions were again injected into the supposedly fresh capability session.
+5. Prior onboarding workspace instructions were again injected into the supposedly fresh capability session. That injection is a confirmed evaluation contamination factor. It is not assumed to be the sole cause of the source-reading omission.
 
 No spreadsheet mutation occurred. Teaching, skill, fixture, and held-out hashes held.
 

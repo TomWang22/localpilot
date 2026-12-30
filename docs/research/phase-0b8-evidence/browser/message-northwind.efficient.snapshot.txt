@@ -1,0 +1,4 @@
+    - textbox "Search mail" [ref=mcp-ref:5c9ae3241dd2:72]
+    - button "Search" [ref=mcp-ref:5c9ae3241dd2:73]
+  - link "Inbox" [ref=mcp-ref:5c9ae3241dd2:75]
+  - link "Back to Inbox" [ref=mcp-ref:5c9ae3241dd2:79]

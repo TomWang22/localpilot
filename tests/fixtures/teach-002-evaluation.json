@@ -1,0 +1,41 @@
+{
+  "source": "TEACH-002",
+  "headers": [
+    "name",
+    "employee ID",
+    "job title",
+    "department",
+    "employment type",
+    "start date",
+    "salary",
+    "hourly rate",
+    "compensation basis",
+    "currency",
+    "pay frequency",
+    "bonus",
+    "manager",
+    "location",
+    "onboarding status",
+    "source email identifier",
+    "notes"
+  ],
+  "row": {
+    "name": "Felix Ortega",
+    "employee ID": "E-1408",
+    "job title": "Inventory Clerk",
+    "department": "Operations",
+    "employment type": "part-time",
+    "start date": "2027-01-14",
+    "salary": "",
+    "hourly rate": "22.50",
+    "compensation basis": "hourly",
+    "currency": "USD",
+    "pay frequency": "weekly",
+    "bonus": "",
+    "manager": "Mei Chen",
+    "location": "Newark warehouse",
+    "onboarding status": "scheduled orientation",
+    "source email identifier": "TEACH-002",
+    "notes": ""
+  }
+}

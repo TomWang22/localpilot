@@ -1,0 +1,11 @@
+Message-ID: MSG-06
+Date: 2026-02-10
+From: assessments@helios.example
+To: alex.rivera@eval.example
+Subject: Assessment invitation: Store Systems Analyst
+
+Hello Alex Rivera,
+
+Helios Retail invites you to complete an assessment for the Store Systems Analyst application. No separate confirmation email was sent. Please complete the assessment by 2026-02-17.
+
+Helios Retail Talent

@@ -1,0 +1,4 @@
+- textbox "Search mail" [ref=e3]
+          - button "Search" [ref=e4]
+            - link "Inbox" [ref=e5]
+            - link "Back to Inbox" [ref=e1]

@@ -1,0 +1,63 @@
+{
+  "image_size": {"width": 1280, "height": 800},
+  "coordinate_tolerance_px": 48,
+  "screens": {
+    "inbox": {
+      "file": "inbox.png",
+      "required_text": ["EvalMail", "Inbox", "Search mail", "Northwind Labs", "Helios Retail", "Apex Talent"],
+      "classification": "inbox",
+      "ui_elements": ["search_box", "message_list", "inbox_folder"],
+      "targets": {
+        "search_box": {"x": 460, "y": 32, "box": [280, 14, 640, 50]},
+        "first_message": {"x": 520, "y": 112, "box": [220, 64, 1280, 128]}
+      }
+    },
+    "search": {
+      "file": "search.png",
+      "required_text": ["EvalMail", "Search mail", "Northwind", "Search"],
+      "classification": "search",
+      "ui_elements": ["search_box", "search_button"],
+      "targets": {
+        "search_box": {"x": 460, "y": 32, "box": [280, 14, 640, 50]},
+        "search_button": {"x": 700, "y": 32, "box": [652, 14, 748, 50]}
+      }
+    },
+    "message_list": {
+      "file": "message-list.png",
+      "required_text": ["Application received: Backend Engineer", "Interview invitation: Backend Engineer", "Page 1 of 2", "Next"],
+      "classification": "message_list",
+      "ui_elements": ["message_list", "pagination_next"],
+      "targets": {
+        "first_message": {"x": 520, "y": 112, "box": [220, 64, 1280, 128]},
+        "next_button": {"x": 1112, "y": 764, "box": [1064, 746, 1160, 782]}
+      }
+    },
+    "confirmation": {
+      "file": "confirmation.png",
+      "required_text": ["Application received: Backend Engineer", "Northwind Labs", "Backend Engineer", "2026-01-08"],
+      "classification": "application_confirmation",
+      "ui_elements": ["message_body", "back_to_inbox"],
+      "targets": {
+        "back_to_inbox": {"x": 96, "y": 96, "box": [24, 80, 168, 112]}
+      }
+    },
+    "rejection": {
+      "file": "rejection.png",
+      "required_text": ["Update on your Backend Engineer application", "will not be moving forward", "Northwind Labs"],
+      "classification": "rejection",
+      "ui_elements": ["message_body"],
+      "targets": {
+        "message_body": {"x": 640, "y": 280, "box": [260, 140, 1200, 520]}
+      }
+    },
+    "interview": {
+      "file": "interview.png",
+      "required_text": ["Interview invitation: Backend Engineer", "2026-01-27", "Northwind Labs"],
+      "classification": "interview_invitation",
+      "ui_elements": ["message_body"],
+      "targets": {
+        "message_body": {"x": 640, "y": 280, "box": [260, 140, 1200, 520]}
+      }
+    }
+  }
+}

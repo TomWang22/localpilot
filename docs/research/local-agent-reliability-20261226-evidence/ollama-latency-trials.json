@@ -1,0 +1,233 @@
+[
+  {
+    "wall_s": 7.106,
+    "ttft_any_s": 2.088,
+    "ttft_thinking_s": null,
+    "ttft_content_s": 2.088,
+    "ttft_tool_s": null,
+    "chunks": 198,
+    "content": "Hmm, the user wants me to reply with exactly the word \"READY\" and nothing else. This seems straightforward but I need to be precise. \n\nThe instruction is very specific - no extra words, no punctuation, just the word \"READY\". I recall that in programming contexts, this often means a system is prepared to receive commands. \n\nThe user might be testing my ability to follow instructions exactly, or perhaps they're setting up a system where \"READY\" is a signal state. \n\nI should resist any urge to add explanations or context. Strict compliance is key here. \n\n*checks mental note* Yes, the response must be exactly one line with only the word \"READY\". No capitalization issues since the user wrote it in uppercase. \n\nOkay, crafting the response now: just the string \"READY\" with a newline character to make it a clean single line. \n\n*double-checks* No extra spaces, no periods, no other characters. Perfect.\n</think>\n\nREADY",
+    "thinking": "",
+    "content_has_think_close": true,
+    "tool_calls": [],
+    "load_duration_ns": 83646333,
+    "prompt_eval_count": 20,
+    "prompt_eval_duration_ns": 1939498000,
+    "eval_count": 198,
+    "eval_duration_ns": 4974288749,
+    "total_duration_ns": 7096196833,
+    "done_reason": "stop",
+    "label": "warm-plain-1",
+    "cold": false,
+    "think_requested": false
+  },
+  {
+    "wall_s": 7.903,
+    "ttft_any_s": 0.146,
+    "ttft_thinking_s": null,
+    "ttft_content_s": 0.146,
+    "ttft_tool_s": null,
+    "chunks": 253,
+    "content": "Hmm, the user wants me to reply with exactly the word \"READY\" and nothing else. This seems like a simple request where they're testing if I can follow precise instructions without adding any extra text.\n\nI should be careful here - they specifically said \"exactly the word READY and nothing else\". That means I must not add any punctuation, capitalization variations, or even a space after the word. The word should be in all caps as written.\n\nThis could be for several reasons: maybe they're setting up a system where they need a confirmation signal, or testing my ability to follow strict instructions. In programming contexts, this kind of response is often used as a simple acknowledgment.\n\nI recall that in some technical systems, \"READY\" is used as a status indicator. But here, the user isn't asking for anything technical - they just want the word. My job is to comply exactly as requested.\n\nThe safest approach is to output just \"READY\" with no additional characters. I won't add a newline or anything - the user said \"nothing else\". \n\nOkay, I'll craft my response precisely as: READY\n\nThat should satisfy their request completely. No extra words, no punctuation, just the single word in uppercase as specified.\n</think>\n\nREADY",
+    "thinking": "",
+    "content_has_think_close": true,
+    "tool_calls": [],
+    "load_duration_ns": 85521375,
+    "prompt_eval_count": 20,
+    "prompt_eval_duration_ns": 20009541,
+    "eval_count": 253,
+    "eval_duration_ns": 7462558212,
+    "total_duration_ns": 7897663417,
+    "done_reason": "stop",
+    "label": "warm-plain-2",
+    "cold": false,
+    "think_requested": false
+  },
+  {
+    "wall_s": 6.801,
+    "ttft_any_s": 0.676,
+    "ttft_thinking_s": null,
+    "ttft_content_s": 0.676,
+    "ttft_tool_s": 6.798,
+    "chunks": 101,
+    "content": "Okay, the user is asking for the weather in Boston. Let me check the tools provided. There's a function called get_weather that takes a city as a parameter. The city is a string. So I need to call that function with Boston as the city. Let me make sure the parameters are correct. The function expects an object with a city key. The user specified Boston, so I'll structure the tool call accordingly. I'll output the JSON inside the tool_call tags.\n</think>\n\n",
+    "thinking": "",
+    "content_has_think_close": true,
+    "tool_calls": [
+      {
+        "id": "call_y5sqbrbl",
+        "function": {
+          "index": 0,
+          "name": "get_weather",
+          "arguments": {
+            "city": "Boston"
+          }
+        }
+      }
+    ],
+    "load_duration_ns": 154266208,
+    "prompt_eval_count": 141,
+    "prompt_eval_duration_ns": 406950042,
+    "eval_count": 119,
+    "eval_duration_ns": 5305506622,
+    "total_duration_ns": 6786024542,
+    "done_reason": "stop",
+    "label": "warm-tool-1",
+    "cold": false,
+    "think_requested": false
+  },
+  {
+    "wall_s": 3.042,
+    "ttft_any_s": 0.371,
+    "ttft_thinking_s": null,
+    "ttft_content_s": 0.371,
+    "ttft_tool_s": 3.042,
+    "chunks": 107,
+    "content": "Okay, the user is asking for the weather in Boston. Let me check the tools provided. There's a function called get_weather that takes a city as a parameter. The function's parameters require a city string. Since the user specifically mentioned Boston, I need to call this function with city set to \"Boston\". I should make sure the city name is correctly spelled. The function doesn't have any other parameters, so the arguments should be {\"city\": \"Boston\"}. I'll structure the tool call accordingly.\n</think>\n\n",
+    "thinking": "",
+    "content_has_think_close": true,
+    "tool_calls": [
+      {
+        "id": "call_pje5gy9x",
+        "function": {
+          "index": 0,
+          "name": "get_weather",
+          "arguments": {
+            "city": "Boston"
+          }
+        }
+      }
+    ],
+    "load_duration_ns": 259303167,
+    "prompt_eval_count": 141,
+    "prompt_eval_duration_ns": 36234917,
+    "eval_count": 125,
+    "eval_duration_ns": 2679843080,
+    "total_duration_ns": 3030322459,
+    "done_reason": "stop",
+    "label": "warm-tool-2",
+    "cold": false,
+    "think_requested": false
+  },
+  {
+    "wall_s": 5.912,
+    "ttft_any_s": 2.285,
+    "ttft_thinking_s": null,
+    "ttft_content_s": 2.285,
+    "ttft_tool_s": null,
+    "chunks": 162,
+    "content": "Hmm, the user wants me to reply with exactly the word \"READY\" and nothing else. This seems like a simple request to test my ability to follow instructions precisely.\n\nI need to make sure I don't add any extra words or punctuation. The user specifically said \"exactly the word READY\" - so I should capitalize it as \"READY\" since that's how they wrote it. \n\nThis is probably a way to check if I can follow strict formatting rules. Maybe they're testing my attention to detail or setting up for a larger interaction. \n\nI'll just output \"READY\" without any spaces, newlines, or additional text. No explanations, no extra characters - just the single word they requested. \n\nOkay, done. The response is clean and meets their exact requirement.\n</think>\n\nREADY",
+    "thinking": "",
+    "content_has_think_close": true,
+    "tool_calls": [],
+    "load_duration_ns": 2070381584,
+    "prompt_eval_count": 20,
+    "prompt_eval_duration_ns": 154502167,
+    "eval_count": 162,
+    "eval_duration_ns": 3600521962,
+    "total_duration_ns": 5909334209,
+    "done_reason": "stop",
+    "label": "cold-plain-1",
+    "cold": true,
+    "think_requested": false
+  },
+  {
+    "wall_s": 11.321,
+    "ttft_any_s": 3.213,
+    "ttft_thinking_s": null,
+    "ttft_content_s": 3.213,
+    "ttft_tool_s": 11.319,
+    "chunks": 282,
+    "content": "Okay, let me see. The user is asking for the weather in Boston and wants me to use the tool provided. The tool given is called get_weather, which takes a city as a parameter. The function signature shows that the city is a string.\n\nSo I need to call get_weather with the city set to Boston. Let me check if there are any other parameters, but the tool's description says the arguments are [city], so it's just the city name. The user specified Boston, so I should structure the tool call with city: \"Boston\".\n\nI should make sure the JSON is correctly formatted. The function name is get_weather, and the arguments should be a JSON object with the city key. Let me write that out. The tool call should be inside the tool_call tags as specified.\n\nWait, the example in the tools says the arguments are an object with city as a string. So the arguments JSON would be {\"city\": \"Boston\"}. Let me confirm the syntax. The tool_call needs to have \"name\" and \"arguments\" as keys. So the JSON object inside the tool_call is {\"name\": \"get_weather\", \"arguments\": {\"city\": \"Boston\"}}.\n\nYes, that seems right. I don't think there are any typos here. The user said \"Use the tool\", so I need to output the tool call as specified.\n</think>\n\n",
+    "thinking": "",
+    "content_has_think_close": true,
+    "tool_calls": [
+      {
+        "id": "call_6c4zf2ik",
+        "function": {
+          "index": 0,
+          "name": "get_weather",
+          "arguments": {
+            "city": "Boston"
+          }
+        }
+      }
+    ],
+    "load_duration_ns": 2627952292,
+    "prompt_eval_count": 141,
+    "prompt_eval_duration_ns": 504624583,
+    "eval_count": 300,
+    "eval_duration_ns": 8014395494,
+    "total_duration_ns": 11316152833,
+    "done_reason": "stop",
+    "label": "cold-tool-1",
+    "cold": true,
+    "think_requested": false
+  },
+  {
+    "wall_s": 6.007,
+    "ttft_any_s": 2.261,
+    "ttft_thinking_s": null,
+    "ttft_content_s": 2.261,
+    "ttft_tool_s": null,
+    "chunks": 144,
+    "content": "Hmm, the user wants me to reply with exactly the word \"READY\" and nothing else. This seems like a simple request where they're testing if I can follow precise instructions. \n\nI should be careful not to add any extra words or punctuation. The user specifically said \"exactly the word READY\" - so I'll make sure it's capitalized as written, no period or space at the end. \n\nThis is probably a way to check my ability to obey strict commands. Maybe they're setting up for something else later, or just being playful. Either way, I'll keep it minimal as requested. \n\nOkay, crafting the response: just \"READY\" with no extra characters. Perfect.\n</think>\n\nREADY",
+    "thinking": "",
+    "content_has_think_close": true,
+    "tool_calls": [],
+    "load_duration_ns": 2016784000,
+    "prompt_eval_count": 20,
+    "prompt_eval_duration_ns": 178658792,
+    "eval_count": 144,
+    "eval_duration_ns": 3714793461,
+    "total_duration_ns": 6005900334,
+    "done_reason": "stop",
+    "label": "cold-plain-2",
+    "cold": true,
+    "think_requested": false
+  },
+  {
+    "wall_s": 4.936,
+    "ttft_any_s": 0.118,
+    "ttft_thinking_s": 0.118,
+    "ttft_content_s": 4.934,
+    "ttft_tool_s": null,
+    "chunks": 174,
+    "content": "READY",
+    "thinking": "Hmm, the user wants me to reply with exactly the word \"READY\" and nothing else. This seems straightforward - they're testing if I can follow precise instructions without adding any extra text.\n\nI recall that in previous interactions, I've been careful to avoid adding explanations or extra words when asked for simple responses. The user specifically said \"exactly the word READY and nothing else,\" so I shouldn't include any punctuation, capitalization variations, or additional characters.\n\nThe user might be checking my ability to handle strict output requirements, perhaps for automation purposes or to test my reliability. They could be a developer, a researcher, or just someone verifying my response behavior. \n\nI'll make sure to output only \"READY\" with no spaces, no periods, and no other text. This matches their request perfectly. \n\nOkay, time to give the response as instructed.\n",
+    "content_has_think_close": false,
+    "tool_calls": [],
+    "load_duration_ns": 75080958,
+    "prompt_eval_count": 20,
+    "prompt_eval_duration_ns": 20448042,
+    "eval_count": 176,
+    "eval_duration_ns": 4518509132,
+    "total_duration_ns": 4933368291,
+    "done_reason": "stop",
+    "label": "warm-plain-think-true",
+    "cold": false,
+    "think_requested": true
+  },
+  {
+    "wall_s": 3.73,
+    "ttft_any_s": 0.154,
+    "ttft_thinking_s": 0.154,
+    "ttft_content_s": 3.729,
+    "ttft_tool_s": null,
+    "chunks": 140,
+    "content": "READY",
+    "thinking": "Hmm, the user wants me to reply with exactly the word \"READY\" and nothing else. This seems straightforward but I need to be precise.\n\nThe instruction is very clear: only the word \"READY\" with no additional characters, spaces, or punctuation. I shouldn't add anything like \"okay\" or explanations.\n\nI recall that in some contexts, people might test if I follow strict instructions. The user could be checking my ability to comply without deviation. \n\nI'll make sure my response is exactly as requested - just the word \"READY\" on its own line. No extra spaces or characters. \n\nThis is a simple task but important to get right. I'll output it cleanly.\n",
+    "content_has_think_close": false,
+    "tool_calls": [],
+    "load_duration_ns": 105207333,
+    "prompt_eval_count": 20,
+    "prompt_eval_duration_ns": 20451083,
+    "eval_count": 142,
+    "eval_duration_ns": 3493864422,
+    "total_duration_ns": 3721154167,
+    "done_reason": "stop",
+    "label": "warm-plain-think-omit",
+    "cold": false,
+    "think_requested": null
+  }
+]

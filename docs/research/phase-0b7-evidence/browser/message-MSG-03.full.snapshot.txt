@@ -1,0 +1,50 @@
+- RootWebArea "Update on your Backend Engineer application"
+  - none
+    - none
+      - none
+        - generic
+          - StaticText "EvalMail"
+            - InlineTextBox "EvalMail"
+        - form
+          - textbox "Search mail" [ref=e3]
+            - none
+            - generic
+          - button "Search" [ref=e4]
+            - StaticText "Search"
+              - InlineTextBox "Search"
+      - none
+        - none
+          - generic
+            - link "Inbox" [ref=e5] [url=http://127.0.0.1:8765/inbox?page=1]
+              - strong
+                - StaticText "Inbox"
+                  - InlineTextBox "Inbox"
+          - generic
+            - StaticText "Sent"
+              - InlineTextBox "Sent"
+          - generic
+            - StaticText "Archive"
+              - InlineTextBox "Archive"
+        - none
+          - none
+            - link "Back to Inbox" [ref=e1] [url=http://127.0.0.1:8765/inbox?page=1]
+              - StaticText "Back to Inbox"
+                - InlineTextBox "Back to Inbox"
+            - heading "Update on your Backend Engineer application" [ref=e2] [level=1]
+              - StaticText "Update on your Backend Engineer application"
+                - InlineTextBox "Update on your Backend Engineer application"
+            - generic
+              - StaticText "From: talent@northwind.example"
+                - InlineTextBox "From: talent@northwind.example"
+            - generic
+              - StaticText "Date: 2026-02-02"
+                - InlineTextBox "Date: 2026-02-02"
+            - generic
+              - StaticText "Hello Alex Rivera,\n\nThank you for interviewing for the Backend Engineer position at Northwind Labs. We will not be moving forward with your application.\n\nNorthwind Labs Recruiting"
+                - InlineTextBox "Hello Alex Rivera,"
+                - InlineTextBox "\n"
+                - InlineTextBox "\n"
+                - InlineTextBox "Thank you for interviewing for the Backend Engineer position at Northwind Labs. We will not be moving forward with your application."
+                - InlineTextBox "\n"
+                - InlineTextBox "\n"
+                - InlineTextBox "Northwind Labs Recruiting"

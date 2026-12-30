@@ -1,0 +1,11 @@
+- rootwebarea "EvalMail sign in"
+  - statictext "EvalMail"
+  - statictext "Not signed in"
+  - heading "EvalMail sign in" [ref=mcp-ref:09070deb8d06:4]
+  - statictext "Disposable synthetic account for Phase 0B.8."
+  - form
+    - statictext "Account"
+    - textbox "Account" [ref=mcp-ref:09070deb8d06:8]
+    - statictext "Password"
+    - textbox "Password" [ref=mcp-ref:09070deb8d06:10]
+    - button "Sign in" [ref=mcp-ref:09070deb8d06:11]

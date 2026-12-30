@@ -1,0 +1,67 @@
+# macOS companion source and docs inspection
+
+Classification: 1 for docs, 2 for pinned source, GitHub listing for published assets. Runtime remains 8. The app was not installed. No DMG was downloaded. No permission was granted.
+
+Date: 2026-12-26 America/New_York
+Pinned checkout: /Users/tom/localpilot-upstream/openclaw
+Commit: 65b513ad40242d1357f02104f3d2a30d1681f6d6
+Tag: v2026.12.21
+Host: /Applications/OpenClaw.app absent; ~/.openclaw absent
+
+## Version disagreement
+
+- docs/platforms/macos.md download table links v2026.10.3 DMGs.
+- Installed package copy of that file has the same 2026.10.3 links.
+- Pinned appcast.xml, appcast-arm64.xml, and appcast-x86_64.xml current item is 2026.12.17.
+- appcast-arm64.xml enclosure: OpenClaw-2026.12.17-arm64.zip from v2026.12.17.
+- apps/macos/Sources/OpenClaw/Resources/Info.plist: CFBundleShortVersionString 2026.12.21, ai.openclaw.mac, LSMinimumSystemVersion 26.2.
+- Live GitHub 2026.12.21 release has no macOS DMG. Nearest official DMGs remain 2026.12.20 from earlier Phase 0B.5 listing.
+
+## Protocol
+
+packages/gateway-protocol/src/version.ts:
+PROTOCOL_VERSION = 4
+MIN_CLIENT_PROTOCOL_VERSION = 4
+MIN_NODE_PROTOCOL_VERSION = 3
+
+docs/platforms/macos.md: different release numbers alone are fine when protocol versions match.
+
+## Isolation-relevant source
+
+OpenClawPaths honors OPENCLAW_STATE_DIR and OPENCLAW_CONFIG_PATH.
+AppProfile.stateDirectoryURL uses FileManager.homeDirectoryForCurrentUser, not OPENCLAW_HOME.
+OPENCLAW_HOME appears in ExecApprovalsStore and AppHostedGatewayAuth, not as the default state root.
+AppProfile.defaultGatewayPort is 18789.
+GatewayEnvironment.resolvedGatewayPort honors OPENCLAW_GATEWAY_PORT, then config port, then stored/default port.
+docs/platforms/mac/remote.md: mac-control.sock stays under ~/.openclaw or ~/.openclaw-<name>; OPENCLAW_STATE_DIR and OPENCLAW_CONFIG_PATH do not move it.
+docs/platforms/mac/bundled-gateway.md: --attach-only writes <state>/disable-launchagent; documented default path example is ~/.openclaw/disable-launchagent.
+
+## Computer control defaults
+
+Constants.swift isComputerControlEnabled: unset defaults to true.
+AppState peekabooBridgeEnabled: unset defaults to true.
+docs/nodes/computer-use.md: Allow Computer Control default on; Peekaboo also needs Event Posting.
+extensions/cua-computer/README.md get-started: Accessibility and Screen Recording only.
+MacNodeRuntime CUA permission list: accessibility, eventPosting, screenRecording, computerControl.
+MacNodeRuntime Peekaboo computer.act can throw eventPosting denied.
+
+## CUA launch
+
+CuaDriverHostCoordinator.makeProcessLaunch:
+serve --embedded --parent-liveness-stdio --no-permissions-gate --socket ... --host-bundle-id ... --permission-mode unrestricted --dangerously-bypass-approvals
+CUA_DRIVER_RS_TELEMETRY_ENABLED=false
+CUA_DRIVER_RS_UPDATE_CHECK=false
+Socket root: Application Support/OpenClaw/cua/<16-hex>/cua.sock, directory mode 0700
+Endpoint readiness snapshot currently checks accessibility and screenRecording.
+
+## Background services and outbound
+
+GatewayHosting.resolve: bundled app with no existing service returns .app.
+LaunchAgentManager login item path: ~/Library/LaunchAgents/ai.openclaw.mac.plist
+makeUpdaterController: Sparkle only for Developer ID signed default-profile bundle; autoUpdateEnabled defaults true.
+docs/gateway/telemetry.md: default daily GET https://telemetry.openclaw.ai/api/latest-version; DO_NOT_TRACK does not disable that check.
+docs/install/uninstall.md removes /Applications/OpenClaw.app and mentions ai.openclaw.gateway.plist. It does not mention ai.openclaw.mac.plist, Application Support, or TCC.
+
+## Disposable isolation
+
+apps/macos/README.md recommends a clean test account or VM. docs/install/macos-vm.md documents VM isolation. No disposable-account computer-use procedure was found.

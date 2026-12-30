@@ -1,0 +1,11 @@
+Message-ID: MSG-03
+Date: 2026-02-02
+From: talent@northwind.example
+To: alex.rivera@eval.example
+Subject: Update on your Backend Engineer application
+
+Hello Alex Rivera,
+
+Thank you for interviewing for the Backend Engineer position at Northwind Labs. We will not be moving forward with your application.
+
+Northwind Labs Recruiting

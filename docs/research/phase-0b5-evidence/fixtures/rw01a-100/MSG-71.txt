@@ -1,0 +1,11 @@
+Message-ID: MSG-71
+Date: 2026-01-07
+From: careers60@scale.example
+To: alex.rivera@eval.example
+Subject: Application received: Support Engineer
+
+Hello Alex Rivera,
+
+Thank you for applying to Maple Systems 13 for the Support Engineer position. We received your application on 2026-01-07.
+
+Maple Systems 13 Recruiting

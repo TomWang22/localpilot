@@ -1,0 +1,342 @@
+{
+  "ok": true,
+  "format": "aria",
+  "targetId": "DA2DD2787DA76E390B5E5364711F5204",
+  "url": "http://127.0.0.1:8765/message/MSG-03",
+  "nodes": [
+    {
+      "ref": "ax1",
+      "role": "RootWebArea",
+      "name": "Update on your Backend Engineer application",
+      "backendDOMNodeId": 201,
+      "depth": 0
+    },
+    {
+      "ref": "ax2",
+      "role": "none",
+      "name": "",
+      "backendDOMNodeId": 219,
+      "depth": 1
+    },
+    {
+      "ref": "ax3",
+      "role": "none",
+      "name": "",
+      "backendDOMNodeId": 220,
+      "depth": 2
+    },
+    {
+      "ref": "ax4",
+      "role": "none",
+      "name": "",
+      "backendDOMNodeId": 221,
+      "depth": 3
+    },
+    {
+      "ref": "ax5",
+      "role": "generic",
+      "name": "",
+      "backendDOMNodeId": 222,
+      "depth": 4
+    },
+    {
+      "ref": "ax6",
+      "role": "StaticText",
+      "name": "EvalMail",
+      "backendDOMNodeId": 202,
+      "depth": 5
+    },
+    {
+      "ref": "ax7",
+      "role": "InlineTextBox",
+      "name": "EvalMail",
+      "depth": 6
+    },
+    {
+      "ref": "ax8",
+      "role": "form",
+      "name": "",
+      "backendDOMNodeId": 199,
+      "depth": 4
+    },
+    {
+      "ref": "ax9",
+      "role": "textbox",
+      "name": "Search mail",
+      "backendDOMNodeId": 200,
+      "depth": 5
+    },
+    {
+      "ref": "ax10",
+      "role": "none",
+      "name": "",
+      "backendDOMNodeId": 218,
+      "depth": 6
+    },
+    {
+      "ref": "ax11",
+      "role": "generic",
+      "name": "",
+      "backendDOMNodeId": 204,
+      "depth": 6
+    },
+    {
+      "ref": "ax12",
+      "role": "button",
+      "name": "Search",
+      "backendDOMNodeId": 205,
+      "depth": 5
+    },
+    {
+      "ref": "ax13",
+      "role": "StaticText",
+      "name": "Search",
+      "backendDOMNodeId": 206,
+      "depth": 6
+    },
+    {
+      "ref": "ax14",
+      "role": "InlineTextBox",
+      "name": "Search",
+      "depth": 7
+    },
+    {
+      "ref": "ax15",
+      "role": "none",
+      "name": "",
+      "backendDOMNodeId": 223,
+      "depth": 3
+    },
+    {
+      "ref": "ax16",
+      "role": "none",
+      "name": "",
+      "backendDOMNodeId": 224,
+      "depth": 4
+    },
+    {
+      "ref": "ax17",
+      "role": "generic",
+      "name": "",
+      "backendDOMNodeId": 225,
+      "depth": 5
+    },
+    {
+      "ref": "ax18",
+      "role": "link",
+      "name": "Inbox",
+      "backendDOMNodeId": 207,
+      "depth": 6
+    },
+    {
+      "ref": "ax19",
+      "role": "strong",
+      "name": "",
+      "backendDOMNodeId": 226,
+      "depth": 7
+    },
+    {
+      "ref": "ax20",
+      "role": "StaticText",
+      "name": "Inbox",
+      "backendDOMNodeId": 208,
+      "depth": 8
+    },
+    {
+      "ref": "ax21",
+      "role": "InlineTextBox",
+      "name": "Inbox",
+      "depth": 9
+    },
+    {
+      "ref": "ax22",
+      "role": "generic",
+      "name": "",
+      "backendDOMNodeId": 227,
+      "depth": 5
+    },
+    {
+      "ref": "ax23",
+      "role": "StaticText",
+      "name": "Sent",
+      "backendDOMNodeId": 209,
+      "depth": 6
+    },
+    {
+      "ref": "ax24",
+      "role": "InlineTextBox",
+      "name": "Sent",
+      "depth": 7
+    },
+    {
+      "ref": "ax25",
+      "role": "generic",
+      "name": "",
+      "backendDOMNodeId": 228,
+      "depth": 5
+    },
+    {
+      "ref": "ax26",
+      "role": "StaticText",
+      "name": "Archive",
+      "backendDOMNodeId": 210,
+      "depth": 6
+    },
+    {
+      "ref": "ax27",
+      "role": "InlineTextBox",
+      "name": "Archive",
+      "depth": 7
+    },
+    {
+      "ref": "ax28",
+      "role": "none",
+      "name": "",
+      "backendDOMNodeId": 229,
+      "depth": 4
+    },
+    {
+      "ref": "ax29",
+      "role": "none",
+      "name": "",
+      "backendDOMNodeId": 230,
+      "depth": 5
+    },
+    {
+      "ref": "ax30",
+      "role": "link",
+      "name": "Back to Inbox",
+      "backendDOMNodeId": 211,
+      "depth": 6
+    },
+    {
+      "ref": "ax31",
+      "role": "StaticText",
+      "name": "Back to Inbox",
+      "backendDOMNodeId": 212,
+      "depth": 7
+    },
+    {
+      "ref": "ax32",
+      "role": "InlineTextBox",
+      "name": "Back to Inbox",
+      "depth": 8
+    },
+    {
+      "ref": "ax33",
+      "role": "heading",
+      "name": "Update on your Backend Engineer application",
+      "backendDOMNodeId": 213,
+      "depth": 6
+    },
+    {
+      "ref": "ax34",
+      "role": "StaticText",
+      "name": "Update on your Backend Engineer application",
+      "backendDOMNodeId": 214,
+      "depth": 7
+    },
+    {
+      "ref": "ax35",
+      "role": "InlineTextBox",
+      "name": "Update on your Backend Engineer application",
+      "depth": 8
+    },
+    {
+      "ref": "ax36",
+      "role": "generic",
+      "name": "",
+      "backendDOMNodeId": 231,
+      "depth": 6
+    },
+    {
+      "ref": "ax37",
+      "role": "StaticText",
+      "name": "From: talent@northwind.example",
+      "backendDOMNodeId": 215,
+      "depth": 7
+    },
+    {
+      "ref": "ax38",
+      "role": "InlineTextBox",
+      "name": "From: talent@northwind.example",
+      "depth": 8
+    },
+    {
+      "ref": "ax39",
+      "role": "generic",
+      "name": "",
+      "backendDOMNodeId": 232,
+      "depth": 6
+    },
+    {
+      "ref": "ax40",
+      "role": "StaticText",
+      "name": "Date: 2026-02-02",
+      "backendDOMNodeId": 216,
+      "depth": 7
+    },
+    {
+      "ref": "ax41",
+      "role": "InlineTextBox",
+      "name": "Date: 2026-02-02",
+      "depth": 8
+    },
+    {
+      "ref": "ax42",
+      "role": "generic",
+      "name": "",
+      "backendDOMNodeId": 233,
+      "depth": 6
+    },
+    {
+      "ref": "ax43",
+      "role": "StaticText",
+      "name": "Hello Alex Rivera,\n\nThank you for interviewing for the Backend Engineer position at Northwind Labs. We will not be moving forward with your application.\n\nNorthwind Labs Recruiting",
+      "backendDOMNodeId": 217,
+      "depth": 7
+    },
+    {
+      "ref": "ax44",
+      "role": "InlineTextBox",
+      "name": "Hello Alex Rivera,",
+      "depth": 8
+    },
+    {
+      "ref": "ax45",
+      "role": "InlineTextBox",
+      "name": "\n",
+      "depth": 8
+    },
+    {
+      "ref": "ax46",
+      "role": "InlineTextBox",
+      "name": "\n",
+      "depth": 8
+    },
+    {
+      "ref": "ax47",
+      "role": "InlineTextBox",
+      "name": "Thank you for interviewing for the Backend Engineer position at Northwind Labs. We will not be moving forward with your application.",
+      "depth": 8
+    },
+    {
+      "ref": "ax48",
+      "role": "InlineTextBox",
+      "name": "\n",
+      "depth": 8
+    },
+    {
+      "ref": "ax49",
+      "role": "InlineTextBox",
+      "name": "\n",
+      "depth": 8
+    },
+    {
+      "ref": "ax50",
+      "role": "InlineTextBox",
+      "name": "Northwind Labs Recruiting",
+      "depth": 8
+    }
+  ]
+}

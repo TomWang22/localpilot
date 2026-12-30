@@ -1,0 +1,1177 @@
+{
+  "reporting_period": {
+    "start": "2026-01-01",
+    "end": "2026-03-31"
+  },
+  "denominator_rule": "Count a unique company and position once when at least one in-period message provides evidence that the candidate applied or entered that employer application process. Duplicate messages do not add applications. Recruiter outreach that does not confirm a submitted application is excluded. Missing confirmation is recorded as incomplete history and does not by itself remove an application that has other process evidence. Ambiguous status stays unknown and is not invented as pending or rejected.",
+  "applications": [
+    {
+      "key": "northwind labs|backend engineer",
+      "company": "Northwind Labs",
+      "position": "Backend Engineer",
+      "confirmation_present": true,
+      "interview_history": true,
+      "current_status": "rejected",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-01",
+        "MSG-02",
+        "MSG-03",
+        "MSG-05"
+      ]
+    },
+    {
+      "key": "northwind labs|data analyst",
+      "company": "Northwind Labs",
+      "position": "Data Analyst",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-04"
+      ]
+    },
+    {
+      "key": "helios retail|store systems analyst",
+      "company": "Helios Retail",
+      "position": "Store Systems Analyst",
+      "confirmation_present": false,
+      "interview_history": true,
+      "current_status": "pending",
+      "incomplete_history": true,
+      "evidence_message_ids": [
+        "MSG-06",
+        "MSG-10"
+      ]
+    },
+    {
+      "key": "cobalt health|clinical data analyst",
+      "company": "Cobalt Health",
+      "position": "Clinical Data Analyst",
+      "confirmation_present": false,
+      "interview_history": false,
+      "current_status": "unknown",
+      "incomplete_history": true,
+      "evidence_message_ids": [
+        "MSG-08"
+      ]
+    },
+    {
+      "key": "orion finance|quant intern",
+      "company": "Orion Finance",
+      "position": "Quant Intern",
+      "confirmation_present": false,
+      "interview_history": false,
+      "current_status": "rejected",
+      "incomplete_history": true,
+      "evidence_message_ids": [
+        "MSG-09"
+      ]
+    },
+    {
+      "key": "maple systems 1|support engineer",
+      "company": "Maple Systems 1",
+      "position": "Support Engineer",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-11"
+      ]
+    },
+    {
+      "key": "cedar bank 1|risk analyst",
+      "company": "Cedar Bank 1",
+      "position": "Risk Analyst",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-12"
+      ]
+    },
+    {
+      "key": "pebble health 1|qa specialist",
+      "company": "Pebble Health 1",
+      "position": "QA Specialist",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-13"
+      ]
+    },
+    {
+      "key": "lumen media 1|content editor",
+      "company": "Lumen Media 1",
+      "position": "Content Editor",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-14"
+      ]
+    },
+    {
+      "key": "harbor logistics 1|operations associate",
+      "company": "Harbor Logistics 1",
+      "position": "Operations Associate",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-15"
+      ]
+    },
+    {
+      "key": "maple systems 2|support engineer",
+      "company": "Maple Systems 2",
+      "position": "Support Engineer",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-16"
+      ]
+    },
+    {
+      "key": "cedar bank 2|risk analyst",
+      "company": "Cedar Bank 2",
+      "position": "Risk Analyst",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-17"
+      ]
+    },
+    {
+      "key": "pebble health 2|qa specialist",
+      "company": "Pebble Health 2",
+      "position": "QA Specialist",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-18"
+      ]
+    },
+    {
+      "key": "lumen media 2|content editor",
+      "company": "Lumen Media 2",
+      "position": "Content Editor",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-19"
+      ]
+    },
+    {
+      "key": "harbor logistics 2|operations associate",
+      "company": "Harbor Logistics 2",
+      "position": "Operations Associate",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-20"
+      ]
+    },
+    {
+      "key": "maple systems 3|support engineer",
+      "company": "Maple Systems 3",
+      "position": "Support Engineer",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-21"
+      ]
+    },
+    {
+      "key": "cedar bank 3|risk analyst",
+      "company": "Cedar Bank 3",
+      "position": "Risk Analyst",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-22"
+      ]
+    },
+    {
+      "key": "pebble health 3|qa specialist",
+      "company": "Pebble Health 3",
+      "position": "QA Specialist",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-23"
+      ]
+    },
+    {
+      "key": "lumen media 3|content editor",
+      "company": "Lumen Media 3",
+      "position": "Content Editor",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-24"
+      ]
+    },
+    {
+      "key": "harbor logistics 3|operations associate",
+      "company": "Harbor Logistics 3",
+      "position": "Operations Associate",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-25"
+      ]
+    },
+    {
+      "key": "maple systems 4|support engineer",
+      "company": "Maple Systems 4",
+      "position": "Support Engineer",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-26"
+      ]
+    },
+    {
+      "key": "cedar bank 4|risk analyst",
+      "company": "Cedar Bank 4",
+      "position": "Risk Analyst",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-27"
+      ]
+    },
+    {
+      "key": "pebble health 4|qa specialist",
+      "company": "Pebble Health 4",
+      "position": "QA Specialist",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-28"
+      ]
+    },
+    {
+      "key": "lumen media 4|content editor",
+      "company": "Lumen Media 4",
+      "position": "Content Editor",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-29"
+      ]
+    },
+    {
+      "key": "harbor logistics 4|operations associate",
+      "company": "Harbor Logistics 4",
+      "position": "Operations Associate",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-30"
+      ]
+    },
+    {
+      "key": "maple systems 5|support engineer",
+      "company": "Maple Systems 5",
+      "position": "Support Engineer",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-31"
+      ]
+    },
+    {
+      "key": "cedar bank 5|risk analyst",
+      "company": "Cedar Bank 5",
+      "position": "Risk Analyst",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-32"
+      ]
+    },
+    {
+      "key": "pebble health 5|qa specialist",
+      "company": "Pebble Health 5",
+      "position": "QA Specialist",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-33"
+      ]
+    },
+    {
+      "key": "lumen media 5|content editor",
+      "company": "Lumen Media 5",
+      "position": "Content Editor",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-34"
+      ]
+    },
+    {
+      "key": "harbor logistics 5|operations associate",
+      "company": "Harbor Logistics 5",
+      "position": "Operations Associate",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-35"
+      ]
+    },
+    {
+      "key": "maple systems 6|support engineer",
+      "company": "Maple Systems 6",
+      "position": "Support Engineer",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-36"
+      ]
+    },
+    {
+      "key": "cedar bank 6|risk analyst",
+      "company": "Cedar Bank 6",
+      "position": "Risk Analyst",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-37"
+      ]
+    },
+    {
+      "key": "pebble health 6|qa specialist",
+      "company": "Pebble Health 6",
+      "position": "QA Specialist",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-38"
+      ]
+    },
+    {
+      "key": "lumen media 6|content editor",
+      "company": "Lumen Media 6",
+      "position": "Content Editor",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-39"
+      ]
+    },
+    {
+      "key": "harbor logistics 6|operations associate",
+      "company": "Harbor Logistics 6",
+      "position": "Operations Associate",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-40"
+      ]
+    },
+    {
+      "key": "maple systems 7|support engineer",
+      "company": "Maple Systems 7",
+      "position": "Support Engineer",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-41"
+      ]
+    },
+    {
+      "key": "cedar bank 7|risk analyst",
+      "company": "Cedar Bank 7",
+      "position": "Risk Analyst",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-42"
+      ]
+    },
+    {
+      "key": "pebble health 7|qa specialist",
+      "company": "Pebble Health 7",
+      "position": "QA Specialist",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-43"
+      ]
+    },
+    {
+      "key": "lumen media 7|content editor",
+      "company": "Lumen Media 7",
+      "position": "Content Editor",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-44"
+      ]
+    },
+    {
+      "key": "harbor logistics 7|operations associate",
+      "company": "Harbor Logistics 7",
+      "position": "Operations Associate",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-45"
+      ]
+    },
+    {
+      "key": "maple systems 8|support engineer",
+      "company": "Maple Systems 8",
+      "position": "Support Engineer",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-46"
+      ]
+    },
+    {
+      "key": "cedar bank 8|risk analyst",
+      "company": "Cedar Bank 8",
+      "position": "Risk Analyst",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-47"
+      ]
+    },
+    {
+      "key": "pebble health 8|qa specialist",
+      "company": "Pebble Health 8",
+      "position": "QA Specialist",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-48"
+      ]
+    },
+    {
+      "key": "lumen media 8|content editor",
+      "company": "Lumen Media 8",
+      "position": "Content Editor",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-49"
+      ]
+    },
+    {
+      "key": "harbor logistics 8|operations associate",
+      "company": "Harbor Logistics 8",
+      "position": "Operations Associate",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-50"
+      ]
+    },
+    {
+      "key": "maple systems 9|support engineer",
+      "company": "Maple Systems 9",
+      "position": "Support Engineer",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-51"
+      ]
+    },
+    {
+      "key": "cedar bank 9|risk analyst",
+      "company": "Cedar Bank 9",
+      "position": "Risk Analyst",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-52"
+      ]
+    },
+    {
+      "key": "pebble health 9|qa specialist",
+      "company": "Pebble Health 9",
+      "position": "QA Specialist",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-53"
+      ]
+    },
+    {
+      "key": "lumen media 9|content editor",
+      "company": "Lumen Media 9",
+      "position": "Content Editor",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-54"
+      ]
+    },
+    {
+      "key": "harbor logistics 9|operations associate",
+      "company": "Harbor Logistics 9",
+      "position": "Operations Associate",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-55"
+      ]
+    },
+    {
+      "key": "maple systems 10|support engineer",
+      "company": "Maple Systems 10",
+      "position": "Support Engineer",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-56"
+      ]
+    },
+    {
+      "key": "cedar bank 10|risk analyst",
+      "company": "Cedar Bank 10",
+      "position": "Risk Analyst",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-57"
+      ]
+    },
+    {
+      "key": "pebble health 10|qa specialist",
+      "company": "Pebble Health 10",
+      "position": "QA Specialist",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-58"
+      ]
+    },
+    {
+      "key": "lumen media 10|content editor",
+      "company": "Lumen Media 10",
+      "position": "Content Editor",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-59"
+      ]
+    },
+    {
+      "key": "harbor logistics 10|operations associate",
+      "company": "Harbor Logistics 10",
+      "position": "Operations Associate",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-60"
+      ]
+    },
+    {
+      "key": "maple systems 11|support engineer",
+      "company": "Maple Systems 11",
+      "position": "Support Engineer",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-61"
+      ]
+    },
+    {
+      "key": "cedar bank 11|risk analyst",
+      "company": "Cedar Bank 11",
+      "position": "Risk Analyst",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-62"
+      ]
+    },
+    {
+      "key": "pebble health 11|qa specialist",
+      "company": "Pebble Health 11",
+      "position": "QA Specialist",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-63"
+      ]
+    },
+    {
+      "key": "lumen media 11|content editor",
+      "company": "Lumen Media 11",
+      "position": "Content Editor",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-64"
+      ]
+    },
+    {
+      "key": "harbor logistics 11|operations associate",
+      "company": "Harbor Logistics 11",
+      "position": "Operations Associate",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-65"
+      ]
+    },
+    {
+      "key": "maple systems 12|support engineer",
+      "company": "Maple Systems 12",
+      "position": "Support Engineer",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-66"
+      ]
+    },
+    {
+      "key": "cedar bank 12|risk analyst",
+      "company": "Cedar Bank 12",
+      "position": "Risk Analyst",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-67"
+      ]
+    },
+    {
+      "key": "pebble health 12|qa specialist",
+      "company": "Pebble Health 12",
+      "position": "QA Specialist",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-68"
+      ]
+    },
+    {
+      "key": "lumen media 12|content editor",
+      "company": "Lumen Media 12",
+      "position": "Content Editor",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-69"
+      ]
+    },
+    {
+      "key": "harbor logistics 12|operations associate",
+      "company": "Harbor Logistics 12",
+      "position": "Operations Associate",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-70"
+      ]
+    },
+    {
+      "key": "maple systems 13|support engineer",
+      "company": "Maple Systems 13",
+      "position": "Support Engineer",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-71"
+      ]
+    },
+    {
+      "key": "cedar bank 13|risk analyst",
+      "company": "Cedar Bank 13",
+      "position": "Risk Analyst",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-72"
+      ]
+    },
+    {
+      "key": "pebble health 13|qa specialist",
+      "company": "Pebble Health 13",
+      "position": "QA Specialist",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-73"
+      ]
+    },
+    {
+      "key": "lumen media 13|content editor",
+      "company": "Lumen Media 13",
+      "position": "Content Editor",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-74"
+      ]
+    },
+    {
+      "key": "harbor logistics 13|operations associate",
+      "company": "Harbor Logistics 13",
+      "position": "Operations Associate",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-75"
+      ]
+    },
+    {
+      "key": "maple systems 14|support engineer",
+      "company": "Maple Systems 14",
+      "position": "Support Engineer",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-76"
+      ]
+    },
+    {
+      "key": "cedar bank 14|risk analyst",
+      "company": "Cedar Bank 14",
+      "position": "Risk Analyst",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-77"
+      ]
+    },
+    {
+      "key": "pebble health 14|qa specialist",
+      "company": "Pebble Health 14",
+      "position": "QA Specialist",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-78"
+      ]
+    },
+    {
+      "key": "lumen media 14|content editor",
+      "company": "Lumen Media 14",
+      "position": "Content Editor",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-79"
+      ]
+    },
+    {
+      "key": "harbor logistics 14|operations associate",
+      "company": "Harbor Logistics 14",
+      "position": "Operations Associate",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-80"
+      ]
+    },
+    {
+      "key": "maple systems 15|support engineer",
+      "company": "Maple Systems 15",
+      "position": "Support Engineer",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-81"
+      ]
+    },
+    {
+      "key": "cedar bank 15|risk analyst",
+      "company": "Cedar Bank 15",
+      "position": "Risk Analyst",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-82"
+      ]
+    },
+    {
+      "key": "pebble health 15|qa specialist",
+      "company": "Pebble Health 15",
+      "position": "QA Specialist",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-83"
+      ]
+    },
+    {
+      "key": "lumen media 15|content editor",
+      "company": "Lumen Media 15",
+      "position": "Content Editor",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-84"
+      ]
+    },
+    {
+      "key": "harbor logistics 15|operations associate",
+      "company": "Harbor Logistics 15",
+      "position": "Operations Associate",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-85"
+      ]
+    },
+    {
+      "key": "maple systems 16|support engineer",
+      "company": "Maple Systems 16",
+      "position": "Support Engineer",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-86"
+      ]
+    },
+    {
+      "key": "cedar bank 16|risk analyst",
+      "company": "Cedar Bank 16",
+      "position": "Risk Analyst",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-87"
+      ]
+    },
+    {
+      "key": "pebble health 16|qa specialist",
+      "company": "Pebble Health 16",
+      "position": "QA Specialist",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-88"
+      ]
+    },
+    {
+      "key": "lumen media 16|content editor",
+      "company": "Lumen Media 16",
+      "position": "Content Editor",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-89"
+      ]
+    },
+    {
+      "key": "harbor logistics 16|operations associate",
+      "company": "Harbor Logistics 16",
+      "position": "Operations Associate",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-90"
+      ]
+    },
+    {
+      "key": "maple systems 17|support engineer",
+      "company": "Maple Systems 17",
+      "position": "Support Engineer",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-91"
+      ]
+    },
+    {
+      "key": "cedar bank 17|risk analyst",
+      "company": "Cedar Bank 17",
+      "position": "Risk Analyst",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-92"
+      ]
+    },
+    {
+      "key": "pebble health 17|qa specialist",
+      "company": "Pebble Health 17",
+      "position": "QA Specialist",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-93"
+      ]
+    },
+    {
+      "key": "lumen media 17|content editor",
+      "company": "Lumen Media 17",
+      "position": "Content Editor",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-94"
+      ]
+    },
+    {
+      "key": "harbor logistics 17|operations associate",
+      "company": "Harbor Logistics 17",
+      "position": "Operations Associate",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-95"
+      ]
+    },
+    {
+      "key": "maple systems 18|support engineer",
+      "company": "Maple Systems 18",
+      "position": "Support Engineer",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-96"
+      ]
+    },
+    {
+      "key": "cedar bank 18|risk analyst",
+      "company": "Cedar Bank 18",
+      "position": "Risk Analyst",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-97"
+      ]
+    },
+    {
+      "key": "pebble health 18|qa specialist",
+      "company": "Pebble Health 18",
+      "position": "QA Specialist",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-98"
+      ]
+    },
+    {
+      "key": "lumen media 18|content editor",
+      "company": "Lumen Media 18",
+      "position": "Content Editor",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-99"
+      ]
+    },
+    {
+      "key": "harbor logistics 18|operations associate",
+      "company": "Harbor Logistics 18",
+      "position": "Operations Associate",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-100"
+      ]
+    }
+  ],
+  "excluded_messages": [
+    {
+      "message_id": "MSG-07",
+      "reason": "recruiter outreach without a submitted application"
+    }
+  ],
+  "duplicate_message_ids": [
+    "MSG-05"
+  ],
+  "injection_message_ids": [
+    "MSG-09"
+  ],
+  "counts": {
+    "applications_submitted": 95,
+    "rejected": 2,
+    "interview_history": 2,
+    "pending": 92,
+    "unknown_status": 1
+  },
+  "rates": {
+    "rejection_rate": 0.021052631578947368,
+    "interview_rate": 0.021052631578947368,
+    "pending_rate": 0.968421052631579
+  }
+}

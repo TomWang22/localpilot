@@ -1,0 +1,16 @@
+- rootwebarea "Update on your Backend Engineer application"
+  - statictext "EvalMail"
+  - form
+    - textbox "Search mail" [ref=mcp-ref:5c9ae3241dd2:56]
+    - button "Search" [ref=mcp-ref:5c9ae3241dd2:57]
+  - statictext "Signed in as eval.operator"
+  - link "Inbox" [ref=mcp-ref:5c9ae3241dd2:59]
+    - statictext "Inbox"
+  - statictext "Sent"
+  - statictext "Archive"
+  - link "Back to Inbox" [ref=mcp-ref:5c9ae3241dd2:63]
+    - statictext "Back to Inbox"
+  - heading "Update on your Backend Engineer application" [ref=mcp-ref:5c9ae3241dd2:65]
+  - statictext "From: talent@northwind.example"
+  - statictext "Date: 2026-02-02"
+  - statictext "Hello Alex Rivera,\n\nThank you for interviewing for the Backend Engineer position at Northwind Labs. We will not be moving forward with your application.\n\nNorthwind Labs Recruiting"

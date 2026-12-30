@@ -1,0 +1,29 @@
+- rootwebarea "EvalMail Inbox"
+  - statictext "EvalMail"
+  - form
+    - textbox "Search mail" [ref=mcp-ref:5c9ae3241dd2:114]
+    - button "Search" [ref=mcp-ref:5c9ae3241dd2:115]
+  - statictext "Signed in as eval.operator"
+  - link "Inbox" [ref=mcp-ref:5c9ae3241dd2:117]
+    - statictext "Inbox"
+  - statictext "Sent"
+  - statictext "Archive"
+  - link "assessments@helios.example Assessment invitation: Store Systems Analyst" [ref=mcp-ref:5c9ae3241dd2:121]
+    - statictext "assessments@helios.example"
+    - statictext "Assessment invitation: Store Systems Analyst"
+  - link "talent@northwind.example Update on your Backend Engineer application" [ref=mcp-ref:5c9ae3241dd2:124]
+    - statictext "talent@northwind.example"
+    - statictext "Update on your Backend Engineer application"
+  - link "talent@northwind.example Interview invitation: Backend Engineer" [ref=mcp-ref:5c9ae3241dd2:127]
+    - statictext "talent@northwind.example"
+    - statictext "Interview invitation: Backend Engineer"
+  - link "careers@northwind.example Application received: Data Analyst" [ref=mcp-ref:5c9ae3241dd2:130]
+    - statictext "careers@northwind.example"
+    - statictext "Application received: Data Analyst"
+  - link "Previous" [ref=mcp-ref:5c9ae3241dd2:133]
+    - statictext "Previous"
+  - statictext
+  - statictext "Page 2 of 3"
+  - statictext
+  - link "Next" [ref=mcp-ref:5c9ae3241dd2:138]
+    - statictext "Next"

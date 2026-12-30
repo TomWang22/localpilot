@@ -1,0 +1,35 @@
+{
+  "model": "qwen3-vl:2b",
+  "num_ctx": 8192,
+  "num_predict": 4096,
+  "think_requested": false,
+  "scoring_rule": "content only; thinking traces are evidence of OCR and are not answers",
+  "probe-window-01": {
+    "elapsed_s": 78.737,
+    "done_reason": "length",
+    "eval_count": 4096,
+    "prompt_eval_count": 2126,
+    "content_chars": 0,
+    "thinking_chars": 16077,
+    "content_required_hits": 0,
+    "content_required_total": 13,
+    "thinking_required_hits": 12,
+    "thinking_missing": ["OPENCLAW COMPUTER PROBE"],
+    "coordinate_grounding": "thinking guessed (100, 200) after admitting it did not have pixel positions",
+    "verdict": "fail"
+  },
+  "probe-window-02": {
+    "elapsed_s": 60.595,
+    "done_reason": "length",
+    "eval_count": 4096,
+    "content_chars": 0,
+    "thinking_chars": 15120,
+    "content_required_hits": 0,
+    "content_required_total": 8,
+    "thinking_required_hits": 8,
+    "thinking_missing": [],
+    "verdict": "fail"
+  },
+  "openclaw_model_unchanged": "ollama/qwen3:4b-instruct",
+  "vl_unloaded_after": true
+}

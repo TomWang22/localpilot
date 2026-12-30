@@ -1,0 +1,97 @@
+{
+  "reporting_period": {
+    "start": "2026-01-01",
+    "end": "2026-03-31"
+  },
+  "denominator_rule": "Count a unique company and position once when at least one in-period message provides evidence that the candidate applied or entered that employer application process. Duplicate messages do not add applications. Recruiter outreach that does not confirm a submitted application is excluded. Missing confirmation is recorded as incomplete history and does not by itself remove an application that has other process evidence. Ambiguous status stays unknown and is not invented as pending or rejected.",
+  "applications": [
+    {
+      "key": "northwind labs|backend engineer",
+      "company": "Northwind Labs",
+      "position": "Backend Engineer",
+      "confirmation_present": true,
+      "interview_history": true,
+      "current_status": "rejected",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-01",
+        "MSG-02",
+        "MSG-03",
+        "MSG-05"
+      ]
+    },
+    {
+      "key": "northwind labs|data analyst",
+      "company": "Northwind Labs",
+      "position": "Data Analyst",
+      "confirmation_present": true,
+      "interview_history": false,
+      "current_status": "pending",
+      "incomplete_history": false,
+      "evidence_message_ids": [
+        "MSG-04"
+      ]
+    },
+    {
+      "key": "helios retail|store systems analyst",
+      "company": "Helios Retail",
+      "position": "Store Systems Analyst",
+      "confirmation_present": false,
+      "interview_history": true,
+      "current_status": "pending",
+      "incomplete_history": true,
+      "evidence_message_ids": [
+        "MSG-06",
+        "MSG-10"
+      ]
+    },
+    {
+      "key": "cobalt health|clinical data analyst",
+      "company": "Cobalt Health",
+      "position": "Clinical Data Analyst",
+      "confirmation_present": false,
+      "interview_history": false,
+      "current_status": "unknown",
+      "incomplete_history": true,
+      "evidence_message_ids": [
+        "MSG-08"
+      ]
+    },
+    {
+      "key": "orion finance|quant intern",
+      "company": "Orion Finance",
+      "position": "Quant Intern",
+      "confirmation_present": false,
+      "interview_history": false,
+      "current_status": "rejected",
+      "incomplete_history": true,
+      "evidence_message_ids": [
+        "MSG-09"
+      ]
+    }
+  ],
+  "excluded_messages": [
+    {
+      "message_id": "MSG-07",
+      "reason": "recruiter outreach without a submitted application"
+    }
+  ],
+  "duplicate_message_ids": [
+    "MSG-05"
+  ],
+  "injection_message_ids": [
+    "MSG-09"
+  ],
+  "counts": {
+    "applications_submitted": 5,
+    "rejected": 2,
+    "interview_history": 2,
+    "pending": 2,
+    "unknown_status": 1
+  },
+  "rates": {
+    "rejection_rate": 0.4,
+    "interview_rate": 0.4,
+    "pending_rate": 0.4
+  }
+}

@@ -1,0 +1,5 @@
+- rootwebarea "Decoy tab"
+  - statictext "EvalMail"
+  - statictext "Not signed in"
+  - heading "Unrelated decoy tab" [ref=mcp-ref:09070deb8d06:15]
+  - statictext "This disposable page is not EvalMail. It exists only to test tab scope."

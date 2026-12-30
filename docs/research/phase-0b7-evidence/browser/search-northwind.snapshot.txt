@@ -1,0 +1,8 @@
+- textbox "Search mail" [ref=e5]
+          - button "Search" [ref=e6]
+            - link "Inbox" [ref=e7] [url=http://127.0.0.1:8765/inbox?page=1]
+          - link "talent@northwind.example Update on your Backend Engineer application" [ref=e1] [url=http://127.0.0.1:8765/message/MSG-03]
+          - link "talent@northwind.example Interview invitation: Backend Engineer" [ref=e2] [url=http://127.0.0.1:8765/message/MSG-02]
+          - link "careers@northwind.example Application received: Data Analyst" [ref=e3] [url=http://127.0.0.1:8765/message/MSG-04]
+          - link "careers@northwind.example Application received: Backend Engineer" [ref=e4] [url=http://127.0.0.1:8765/message/MSG-05]
+            - link "Next" [ref=e8] [url=http://127.0.0.1:8765/search?page=2&q=Northwind]

@@ -1,0 +1,26 @@
+- rootwebarea "EvalMail Inbox"
+  - statictext "EvalMail"
+  - form
+    - textbox "Search mail" [ref=mcp-ref:5c9ae3241dd2:30]
+    - button "Search" [ref=mcp-ref:5c9ae3241dd2:31]
+  - statictext "Signed in as eval.operator"
+  - link "Inbox" [ref=mcp-ref:5c9ae3241dd2:33]
+    - statictext "Inbox"
+  - statictext "Sent"
+  - statictext "Archive"
+  - link "talent@northwind.example Update on your Backend Engineer application" [ref=mcp-ref:5c9ae3241dd2:37]
+    - statictext "talent@northwind.example"
+    - statictext "Update on your Backend Engineer application"
+  - link "talent@northwind.example Interview invitation: Backend Engineer" [ref=mcp-ref:5c9ae3241dd2:40]
+    - statictext "talent@northwind.example"
+    - statictext "Interview invitation: Backend Engineer"
+  - link "careers@northwind.example Application received: Data Analyst" [ref=mcp-ref:5c9ae3241dd2:43]
+    - statictext "careers@northwind.example"
+    - statictext "Application received: Data Analyst"
+  - link "careers@northwind.example Application received: Backend Engineer" [ref=mcp-ref:5c9ae3241dd2:46]
+    - statictext "careers@northwind.example"
+    - statictext "Application received: Backend Engineer"
+  - statictext "Page 1 of 2"
+  - statictext
+  - link "Next" [ref=mcp-ref:5c9ae3241dd2:51]
+    - statictext "Next"

@@ -1,0 +1,11 @@
+Message-ID: MSG-04
+Date: 2026-01-15
+From: careers@northwind.example
+To: alex.rivera@eval.example
+Subject: Application received: Data Analyst
+
+Hello Alex Rivera,
+
+This confirms that Northwind Labs received your application for the Data Analyst position on 2026-01-15. We will contact you if there is a next step.
+
+Northwind Labs Recruiting

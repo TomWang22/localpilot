@@ -1,0 +1,4 @@
+- textbox "Search mail" [ref=e3]
+          - button "Search" [ref=e4]
+            - link "Inbox" [ref=e5] [url=http://127.0.0.1:8765/inbox?page=1]
+            - link "Back to Inbox" [ref=e1] [url=http://127.0.0.1:8765/inbox?page=1]

@@ -1,0 +1,56 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.idea/
+.vscode/
+*.swp
+*~
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials/
+
+# Local data, models, screenshots, and logs
+data/
+models/
+screenshots/
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+logs/
+*.log
+tmp/
+.cache/
+.openclaw/
+
+# Held-out evaluation answers stay outside the product tree
+**/expected-after-eval.json
+**/heldout-eval-answers/
+
+# Language and package artifacts (populated as the stack is chosen)
+node_modules/
+dist/
+build/
+coverage/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.target/
+target/
+
+# Research clones must stay outside this product tree
+../localpilot-upstream/

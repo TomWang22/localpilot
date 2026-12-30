@@ -1,0 +1,29 @@
+=== 2026-12-26T19:45:07-05:00 mail ops after reattach ===
+chrome_pid=73559
+=== inbox snapshot t4 ===
+- rootwebarea "EvalMail Inbox"
+  - statictext "EvalMail"
+  - form
+    - textbox "Search mail" [ref=mcp-ref:5c9ae3241dd2:4]
+    - button "Search" [ref=mcp-ref:5c9ae3241dd2:5]
+  - statictext "Signed in as eval.operator"
+  - link "Inbox" [ref=mcp-ref:5c9ae3241dd2:7]
+    - statictext "Inbox"
+  - statictext "Sent"
+  - statictext "Archive"
+  - link "jobs@orion.example Quant Intern application update" [ref=mcp-ref:5c9ae3241dd2:11]
+    - statictext "jobs@orion.example"
+    - statictext "Quant Intern application update"
+  - link "talent@helios.example Interview invitation: Store Systems Analyst" [ref=mcp-ref:5c9ae3241dd2:14]
+    - statictext "talent@helios.example"
+    - statictext "Interview invitation: Store Systems Analyst"
+  - link "hr@cobalt.example Regarding your Clinical Data Analyst materials" [ref=mcp-ref:5c9ae3241dd2:17]
+    - statictext "hr@cobalt.example"
+    - statictext "Regarding your Clinical Data Analyst materials"
+  - link "recruiter@apex.example Would you consider a Senior Platform role?" [ref=mcp-ref:5c9ae3241dd2:20]
+    - statictext "recruiter@apex.example"
+    - statictext "Would you consider a Senior Platform role?"
+  - statictext "Page 1 of 3"
+  - statictext
+  - link "Next" [ref=mcp-ref:5c9ae3241dd2:25]
+    - statictext "Next"

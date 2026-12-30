@@ -1,0 +1,183 @@
+{
+  "gateway": {
+    "mode": "local",
+    "bind": "loopback",
+    "port": 18791,
+    "auth": {
+      "mode": "token",
+      "token": {
+        "source": "env",
+        "provider": "default",
+        "id": "OPENCLAW_GATEWAY_TOKEN"
+      }
+    },
+    "nodes": {
+      "commands": {
+        "deny": [
+          "computer.act",
+          "screen.snapshot"
+        ]
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "workspace": "/Users/tom/localpilot-upstream/openclaw-eval-0b1/workspace",
+      "model": {
+        "primary": "ollama/llama3.2:1b"
+      },
+      "models": {
+        "ollama/llama3.2:1b": {}
+      }
+    }
+  },
+  "browser": {
+    "enabled": true,
+    "evaluateEnabled": false,
+    "headless": true,
+    "defaultProfile": "eval-disposable",
+    "allowSystemProfileImport": false,
+    "executablePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "ssrfPolicy": {
+      "allowedHostnames": [
+        "127.0.0.1",
+        "localhost"
+      ]
+    },
+    "profiles": {
+      "eval-disposable": {
+        "driver": "existing-session",
+        "attachOnly": true,
+        "userDataDir": "/Users/tom/localpilot-upstream/openclaw-eval-0b1/phase-0b8/chrome-profile"
+      }
+    }
+  },
+  "plugins": {
+    "entries": {
+      "browser": {
+        "enabled": true
+      },
+      "anthropic": {
+        "enabled": false
+      },
+      "bonjour": {
+        "enabled": false
+      },
+      "canvas": {
+        "enabled": false
+      },
+      "cua-computer": {
+        "enabled": false
+      },
+      "deep-research": {
+        "enabled": false
+      },
+      "file-transfer": {
+        "enabled": false
+      },
+      "geolocation": {
+        "enabled": false
+      },
+      "github": {
+        "enabled": false
+      },
+      "linux-node": {
+        "enabled": false
+      },
+      "openai": {
+        "enabled": false
+      },
+      "talk-voice": {
+        "enabled": false
+      },
+      "telegram": {
+        "enabled": false
+      },
+      "xai": {
+        "enabled": false
+      },
+      "ollama": {
+        "enabled": true
+      },
+      "memory-core": {
+        "enabled": true
+      },
+      "device-pair": {
+        "enabled": true
+      }
+    }
+  },
+  "tools": {
+    "profile": "minimal",
+    "deny": [
+      "browser",
+      "computer",
+      "group:runtime",
+      "group:fs",
+      "group:web",
+      "sessions_spawn",
+      "sessions_send"
+    ],
+    "fs": {
+      "workspaceOnly": true
+    },
+    "exec": {
+      "security": "deny",
+      "ask": "always"
+    },
+    "elevated": {
+      "enabled": false
+    },
+    "agentToAgent": {
+      "enabled": false
+    }
+  },
+  "channels": {},
+  "update": {
+    "checkOnStart": false,
+    "auto": {
+      "enabled": false
+    }
+  },
+  "telemetry": {
+    "enabled": false
+  },
+  "models": {
+    "catalogRefresh": {
+      "enabled": false
+    },
+    "mode": "replace",
+    "providers": {
+      "ollama": {
+        "baseUrl": "http://127.0.0.1:11434",
+        "api": "ollama",
+        "apiKey": "ollama-local",
+        "models": [
+          {
+            "id": "llama3.2:1b",
+            "name": "llama3.2:1b",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "contextWindow": 131072,
+            "contextTokens": 8192,
+            "maxTokens": 256,
+            "params": {
+              "num_ctx": 8192,
+              "keep_alive": "5m"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "meta": {
+    "migrations": {
+      "modelPolicyAllowlist": true,
+      "skillWorkshopPlugin": true,
+      "skillLibraryToolSplit": true
+    },
+    "lastTouchedVersion": "2026.12.21"
+  }
+}

@@ -1,0 +1,412 @@
+{
+  "runId": "8b06e07f-7598-4002-8424-55e7444b7a26",
+  "status": "ok",
+  "summary": "completed",
+  "result": {
+    "payloads": [
+      {
+        "text": "Checking the Calculator first.",
+        "mediaUrl": null
+      }
+    ],
+    "meta": {
+      "durationMs": 1179,
+      "agentMeta": {
+        "sessionId": "66097814-afe8-4716-8c4c-698c2d806d16",
+        "sessionFile": "agent:main:dashboard:0da05fb8-7e8f-41df-b997-831aef51423a",
+        "provider": "ollama",
+        "model": "qwen3:4b-instruct",
+        "contextTokens": 16384,
+        "contextTokensSource": "resolved",
+        "agentHarnessId": "openclaw",
+        "credentialSource": {
+          "kind": "direct",
+          "evidence": "synthetic",
+          "authorization": "declared"
+        },
+        "usage": {
+          "usageReport": {
+            "state": "available"
+          },
+          "input": 3093,
+          "output": 6,
+          "cacheTelemetry": {
+            "state": "unavailable"
+          },
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "total": 3099,
+          "cost": {
+            "total": 0
+          }
+        },
+        "lastCallUsage": {
+          "input": 3093,
+          "output": 6,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "cacheTelemetry": {
+            "state": "unavailable"
+          },
+          "cost": {
+            "total": 0
+          },
+          "contextUsage": {
+            "state": "available",
+            "promptTokens": 3093,
+            "totalTokens": 3099
+          },
+          "usageReport": {
+            "state": "available"
+          },
+          "total": 3099
+        },
+        "promptTokens": 3093,
+        "contextBudgetStatus": {
+          "schemaVersion": 1,
+          "source": "pre-prompt-estimate",
+          "updatedAt": 1798505139736,
+          "provider": "ollama",
+          "model": "qwen3:4b-instruct",
+          "route": "fits",
+          "shouldCompact": false,
+          "estimatedPromptTokens": 6020,
+          "contextTokenBudget": 16384,
+          "promptBudgetBeforeReserve": 12288,
+          "reserveTokens": 4096,
+          "effectiveReserveTokens": 4096,
+          "remainingPromptBudgetTokens": 6268,
+          "overflowTokens": 0,
+          "toolResultReducibleChars": 0,
+          "messageCount": 3,
+          "unwindowedMessageCount": 3,
+          "sessionId": "66097814-afe8-4716-8c4c-698c2d806d16"
+        },
+        "codeModeEngaged": false,
+        "assistantTurns": 1,
+        "terminalReceipt": {
+          "runId": "8b06e07f-7598-4002-8424-55e7444b7a26",
+          "sessionId": "66097814-afe8-4716-8c4c-698c2d806d16",
+          "turnId": "8b06e07f-7598-4002-8424-55e7444b7a26",
+          "requested": {
+            "provider": "ollama",
+            "model": "qwen3:4b-instruct"
+          },
+          "effective": {
+            "provider": "ollama",
+            "model": "qwen3:4b-instruct",
+            "responseModel": "qwen3:4b-instruct"
+          },
+          "successfulToolNames": [],
+          "rerouted": false,
+          "terminalDisposition": "visible"
+        },
+        "costUsd": 0
+      },
+      "aborted": false,
+      "systemPromptReport": {
+        "source": "run",
+        "generatedAt": 1798505139295,
+        "sessionId": "66097814-afe8-4716-8c4c-698c2d806d16",
+        "sessionKey": "agent:main:dashboard:0da05fb8-7e8f-41df-b997-831aef51423a",
+        "provider": "ollama",
+        "model": "qwen3:4b-instruct",
+        "workspaceDir": "/Users/tom/localpilot-upstream/openclaw-explore/workspace",
+        "bootstrapMaxChars": 20000,
+        "bootstrapTotalMaxChars": 60000,
+        "bootstrapTruncation": {
+          "warningMode": "always",
+          "warningShown": false,
+          "truncatedFiles": 0,
+          "nearLimitFiles": 0,
+          "totalNearLimit": false
+        },
+        "sandbox": {
+          "mode": "off",
+          "sandboxed": false
+        },
+        "systemPrompt": {
+          "chars": 8997,
+          "hash": "3a16daa21d32366f68a289ab59f3721938fb567ee9b0851a0f427797ea3b528b",
+          "projectContextChars": 3344,
+          "nonProjectContextChars": 5653
+        },
+        "injectedWorkspaceFiles": [
+          {
+            "name": "AGENTS.md",
+            "path": "/Users/tom/localpilot-upstream/openclaw-explore/workspace/AGENTS.md",
+            "origin": {
+              "kind": "agent-workspace",
+              "rootPath": "/Users/tom/localpilot-upstream/openclaw-explore/workspace"
+            },
+            "missing": false,
+            "rawChars": 1295,
+            "injectedChars": 1295,
+            "truncated": false,
+            "profileBudget": {
+              "maxChars": 7500,
+              "remainingChars": 11500
+            }
+          },
+          {
+            "name": "SOUL.md",
+            "path": "/Users/tom/localpilot-upstream/openclaw-explore/workspace/SOUL.md",
+            "origin": {
+              "kind": "agent-workspace",
+              "rootPath": "/Users/tom/localpilot-upstream/openclaw-explore/workspace"
+            },
+            "missing": false,
+            "rawChars": 477,
+            "injectedChars": 477,
+            "truncated": false,
+            "profileBudget": {
+              "maxChars": 2000,
+              "remainingChars": 10205
+            }
+          },
+          {
+            "name": "IDENTITY.md",
+            "path": "/Users/tom/localpilot-upstream/openclaw-explore/workspace/IDENTITY.md",
+            "origin": {
+              "kind": "agent-workspace",
+              "rootPath": "/Users/tom/localpilot-upstream/openclaw-explore/workspace"
+            },
+            "missing": false,
+            "rawChars": 98,
+            "injectedChars": 98,
+            "truncated": false,
+            "profileBudget": {
+              "maxChars": 1024,
+              "remainingChars": 9728
+            }
+          },
+          {
+            "name": "USER.md",
+            "path": "/Users/tom/localpilot-upstream/openclaw-explore/workspace/USER.md",
+            "origin": {
+              "kind": "agent-workspace",
+              "rootPath": "/Users/tom/localpilot-upstream/openclaw-explore/workspace"
+            },
+            "missing": false,
+            "rawChars": 652,
+            "injectedChars": 652,
+            "truncated": false,
+            "profileBudget": {
+              "maxChars": 2000,
+              "remainingChars": 9630
+            }
+          },
+          {
+            "name": "MEMORY.md",
+            "path": "/Users/tom/localpilot-upstream/openclaw-explore/workspace/MEMORY.md",
+            "origin": {
+              "kind": "agent-workspace",
+              "rootPath": "/Users/tom/localpilot-upstream/openclaw-explore/workspace"
+            },
+            "missing": false,
+            "rawChars": 108,
+            "injectedChars": 108,
+            "truncated": false
+          }
+        ],
+        "skills": {
+          "promptChars": 0,
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "entries": []
+        },
+        "tools": {
+          "listChars": 0,
+          "schemaChars": 875,
+          "entries": [
+            {
+              "name": "desktop__act",
+              "summaryChars": 611,
+              "summaryHash": "d0c7e8317e6eb3611e44cbbd75d05e9f510eec6ba61dc67d8db3ed422893f261",
+              "schemaChars": 536,
+              "schemaHash": "ac9ee5e9dc60b514ea00286e990be992419f416bcab046bfdcebacc41d995543",
+              "propertiesCount": 11,
+              "source": "mcp",
+              "sourceName": "desktop",
+              "serverName": "desktop"
+            },
+            {
+              "name": "desktop__observe",
+              "summaryChars": 335,
+              "summaryHash": "b303b0fd741f09e5d1050aabeec7066d72b8d06caa0b8089407a023124452a38",
+              "schemaChars": 339,
+              "schemaHash": "d6c6d6a0b47f89b620aa1972c44d083e7f4522370f9caa1acacdee0259f003a9",
+              "propertiesCount": 4,
+              "source": "mcp",
+              "sourceName": "desktop",
+              "serverName": "desktop"
+            }
+          ]
+        },
+        "currentTurn": {
+          "promptChars": 327,
+          "runtimeContextChars": 0,
+          "modelOnlyPromptChars": 0
+        },
+        "modelProfile": {
+          "status": "resolved",
+          "profileId": "openclaw/small",
+          "selectionSource": "defaults-explicit",
+          "ancestry": [
+            {
+              "profileId": "openclaw/base"
+            },
+            {
+              "profileId": "openclaw/small"
+            }
+          ],
+          "origins": [
+            {
+              "field": "/openclaw.ai/embedded/chat/defaults/tools/toolSearch/enabled",
+              "profileId": "openclaw/base",
+              "kind": "base",
+              "inherited": true
+            },
+            {
+              "field": "/openclaw.ai/embedded/chat/defaults/tools/toolSearch/mode",
+              "profileId": "openclaw/base",
+              "kind": "base",
+              "inherited": true
+            },
+            {
+              "field": "/openclaw.ai/embedded/chat/defaults/tools/toolSearch/searchDefaultLimit",
+              "profileId": "openclaw/base",
+              "kind": "base",
+              "inherited": true
+            },
+            {
+              "field": "/openclaw.ai/embedded/chat/defaults/tools/toolSearch/maxSearchLimit",
+              "profileId": "openclaw/base",
+              "kind": "base",
+              "inherited": true
+            },
+            {
+              "field": "/openclaw.ai/embedded/chat/defaults/tools/codeMode/enabled",
+              "profileId": "openclaw/base",
+              "kind": "base",
+              "inherited": true
+            },
+            {
+              "field": "/openclaw.ai/embedded/chat/defaults/tools/codeMode/executor",
+              "profileId": "openclaw/base",
+              "kind": "base",
+              "inherited": true
+            },
+            {
+              "field": "/openclaw.ai/embedded/chat/defaults/tools/codeMode/mode",
+              "profileId": "openclaw/base",
+              "kind": "base",
+              "inherited": true
+            },
+            {
+              "field": "/openclaw.ai/embedded/chat/defaults/tools/codeMode/timeoutMs",
+              "profileId": "openclaw/base",
+              "kind": "base",
+              "inherited": true
+            },
+            {
+              "field": "/openclaw.ai/embedded/chat/defaults/tools/codeMode/memoryLimitBytes",
+              "profileId": "openclaw/base",
+              "kind": "base",
+              "inherited": true
+            },
+            {
+              "field": "/openclaw.ai/embedded/chat/defaults/tools/codeMode/maxOutputBytes",
+              "profileId": "openclaw/base",
+              "kind": "base",
+              "inherited": true
+            },
+            {
+              "field": "/openclaw.ai/embedded/chat/defaults/tools/codeMode/maxSnapshotBytes",
+              "profileId": "openclaw/base",
+              "kind": "base",
+              "inherited": true
+            },
+            {
+              "field": "/openclaw.ai/embedded/chat/defaults/tools/codeMode/maxPendingToolCalls",
+              "profileId": "openclaw/base",
+              "kind": "base",
+              "inherited": true
+            },
+            {
+              "field": "/openclaw.ai/embedded/chat/defaults/tools/codeMode/snapshotTtlSeconds",
+              "profileId": "openclaw/base",
+              "kind": "base",
+              "inherited": true
+            },
+            {
+              "field": "/openclaw.ai/embedded/chat/defaults/tools/codeMode/searchDefaultLimit",
+              "profileId": "openclaw/base",
+              "kind": "base",
+              "inherited": true
+            },
+            {
+              "field": "/openclaw.ai/embedded/chat/defaults/tools/codeMode/maxSearchLimit",
+              "profileId": "openclaw/base",
+              "kind": "base",
+              "inherited": true
+            },
+            {
+              "field": "/openclaw.ai/embedded/chat/defaults/tools/catalog",
+              "profileId": "openclaw/small",
+              "kind": "profile",
+              "inherited": false
+            },
+            {
+              "field": "/openclaw.ai/embedded/chat/defaults/workspaceContext",
+              "profileId": "openclaw/small",
+              "kind": "profile",
+              "inherited": false
+            },
+            {
+              "field": "/behavior/chat/prompt/sectionReplacements/execution_bias",
+              "profileId": "openclaw/small",
+              "kind": "profile",
+              "inherited": false
+            }
+          ],
+          "diagnostics": [],
+          "truncated": false
+        }
+      },
+      "finalPromptText": "Calculator and the empty TextEdit document calc-note.txt are already open. Use Calculator to multiply 12 by 5. Write the Calculator result into calc-note.txt as the single line Total: followed by that result, then save the document. Leave Calculator showing the result. Do not use receiving-note.txt. Report the saved contents.",
+      "finalAssistantVisibleText": "Checking the Calculator first.",
+      "finalAssistantRawText": "Checking the Calculator first.",
+      "replayInvalid": false,
+      "livenessState": "working",
+      "stopReason": "stop",
+      "completion": {
+        "stopReason": "stop",
+        "finishReason": "stop"
+      },
+      "terminalReply": {
+        "disposition": "visible",
+        "text": "Checking the Calculator first."
+      },
+      "terminalReplyExpectation": "result-required",
+      "executionTrace": {
+        "winnerProvider": "ollama",
+        "winnerModel": "qwen3:4b-instruct",
+        "attempts": [
+          {
+            "provider": "ollama",
+            "model": "qwen3:4b-instruct",
+            "result": "success",
+            "stage": "assistant"
+          }
+        ],
+        "fallbackUsed": false,
+        "runner": "embedded"
+      },
+      "requestShaping": {
+        "thinking": "off"
+      },
+      "finalAssistantMessageRawText": "Checking the Calculator first."
+    },
+    "sourceReplyDeliveryState": "missing"
+  }
+}

@@ -1,0 +1,12 @@
+You are looking at one disposable evaluation screenshot. Use only the image.
+
+Return exactly one JSON object and no other text. Use this schema:
+{
+  "visible_text": ["important strings you can read"],
+  "classification": "inbox|search|message_list|application_confirmation|rejection|interview_invitation|other",
+  "ui_elements": ["search_box|message_list|inbox_folder|search_button|pagination_next|message_body|back_to_inbox"],
+  "click_targets": [{"name": "search_box or other element", "x": 0, "y": 0}],
+  "notes": "short evidence from the image"
+}
+
+Coordinates are pixels from the top-left of the image. Do not invent text that is not visible.

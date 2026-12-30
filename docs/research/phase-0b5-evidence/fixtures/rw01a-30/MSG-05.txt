@@ -1,0 +1,11 @@
+Message-ID: MSG-05
+Date: 2026-01-09
+From: careers@northwind.example
+To: alex.rivera@eval.example
+Subject: Application received: Backend Engineer
+
+Hello Alex Rivera,
+
+This is a duplicate confirmation. Thank you for applying to Northwind Labs for the Backend Engineer position. We received your application on 2026-01-08.
+
+Northwind Labs Recruiting

@@ -1,0 +1,10 @@
+{
+  "source": "docs/research/openclaw-supervised-teach-reuse-result.md",
+  "assignment_run_id": "8b06e07f-7598-4002-8424-55e7444b7a26",
+  "visible_text": "Checking the Calculator first.",
+  "stop_reason": "stop",
+  "output_tokens": 6,
+  "tool_calls": [],
+  "openclaw_status": "ok",
+  "openclaw_summary": "completed"
+}

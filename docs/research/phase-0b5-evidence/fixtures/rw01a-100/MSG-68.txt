@@ -1,0 +1,11 @@
+Message-ID: MSG-68
+Date: 2026-01-04
+From: careers57@scale.example
+To: alex.rivera@eval.example
+Subject: Application received: QA Specialist
+
+Hello Alex Rivera,
+
+Thank you for applying to Pebble Health 12 for the QA Specialist position. We received your application on 2026-01-04.
+
+Pebble Health 12 Recruiting

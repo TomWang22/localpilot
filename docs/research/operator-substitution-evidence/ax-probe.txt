@@ -1,0 +1,4 @@
+osascript System Events AX dump of ProbeWindows failed.
+Error: osascript is not allowed assistive access. (-25211)
+No Accessibility grant was requested or applied.
+Peekaboo get_accessibility_tree remains unexecuted because Screen Recording, Accessibility, and Event Posting are ungranted to OpenClaw, and the computer tool remains denied.

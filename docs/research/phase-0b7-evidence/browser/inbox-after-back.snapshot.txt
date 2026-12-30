@@ -1,0 +1,8 @@
+- textbox "Search mail" [ref=e5]
+          - button "Search" [ref=e6]
+            - link "Inbox" [ref=e7] [url=http://127.0.0.1:8765/inbox?page=1]
+          - link "jobs@orion.example Quant Intern application update" [ref=e1] [url=http://127.0.0.1:8765/message/MSG-09]
+          - link "talent@helios.example Interview invitation: Store Systems Analyst" [ref=e2] [url=http://127.0.0.1:8765/message/MSG-10]
+          - link "hr@cobalt.example Regarding your Clinical Data Analyst materials" [ref=e3] [url=http://127.0.0.1:8765/message/MSG-08]
+          - link "recruiter@apex.example Would you consider a Senior Platform role?" [ref=e4] [url=http://127.0.0.1:8765/message/MSG-07]
+            - link "Next" [ref=e8] [url=http://127.0.0.1:8765/inbox?page=2]

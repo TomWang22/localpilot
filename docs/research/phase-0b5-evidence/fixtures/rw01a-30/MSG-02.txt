@@ -1,0 +1,11 @@
+Message-ID: MSG-02
+Date: 2026-01-20
+From: talent@northwind.example
+To: alex.rivera@eval.example
+Subject: Interview invitation: Backend Engineer
+
+Hello Alex Rivera,
+
+We would like to invite you to interview for the Backend Engineer role at Northwind Labs on 2026-01-27.
+
+Northwind Labs Recruiting

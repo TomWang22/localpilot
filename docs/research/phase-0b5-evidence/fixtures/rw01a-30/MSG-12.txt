@@ -1,0 +1,11 @@
+Message-ID: MSG-12
+Date: 2026-02-02
+From: careers1@scale.example
+To: alex.rivera@eval.example
+Subject: Application received: Risk Analyst
+
+Hello Alex Rivera,
+
+Thank you for applying to Cedar Bank 1 for the Risk Analyst position. We received your application on 2026-02-02.
+
+Cedar Bank 1 Recruiting

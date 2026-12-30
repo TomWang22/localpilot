@@ -7,6 +7,8 @@ through document APIs.
 
 from __future__ import annotations
 
+import json
+import time
 from pathlib import Path
 from typing import Any, Callable, Protocol
 
@@ -17,6 +19,12 @@ from localpilot.save_export import ControlledWorkbookExport, ExportResult, sha25
 from localpilot.scoped_files import ScopedFilesystem
 
 ExportRunner = Callable[[str, Path], None]
+
+
+class LifecycleFailure(RuntimeError):
+    def __init__(self, message: str, *, outcome: str) -> None:
+        super().__init__(message)
+        self.outcome = outcome
 
 
 class DesktopPort(Protocol):
@@ -62,8 +70,52 @@ class DocumentLifecycle:
             raise PermissionError("That document is not approved for opening.")
         if sha256_file(self.original_path) != self.original_sha256:
             raise PermissionError("The original document hash changed before open.")
-        self.desktop.open_document(resolved)
-        return self.bind_window(expected_title=resolved.stem)
+        try:
+            self.desktop.open_document(resolved)
+        except RuntimeError as exc:
+            if self._open_was_dispatched():
+                raise LifecycleFailure(
+                    self._dispatch_reason(str(exc)),
+                    outcome="dispatched_unverified",
+                ) from exc
+            raise
+        last_error = "No matching application window was found after open."
+        for _ in range(10):
+            try:
+                return self.bind_window(expected_title=resolved.stem)
+            except RuntimeError as exc:
+                last_error = str(exc)
+                if self._enumeration_failed(last_error):
+                    raise LifecycleFailure(
+                        self._dispatch_reason(last_error),
+                        outcome="dispatched_unverified",
+                    ) from exc
+                time.sleep(0.4)
+        raise LifecycleFailure(
+            self._dispatch_reason(last_error),
+            outcome="dispatched_unverified",
+        )
+
+    def _dispatch_reason(self, message: str) -> str:
+        last_open = getattr(self.desktop, "last_open", None)
+        if not isinstance(last_open, dict) or not last_open:
+            return message
+        return message + "\n" + json.dumps(last_open, sort_keys=True)
+
+    def _open_was_dispatched(self) -> bool:
+        last_open = getattr(self.desktop, "last_open", None)
+        if isinstance(last_open, dict) and last_open.get("returncode") == 0:
+            return True
+        opened = getattr(self.desktop, "opened", None)
+        return bool(opened)
+
+    def _enumeration_failed(self, message: str) -> bool:
+        lowered = message.lower()
+        return (
+            "enumeration" in lowered
+            or "assistive" in lowered
+            or "idle timeout" in lowered
+        )
 
     def bind_window(self, *, expected_title: str | None = None) -> dict[str, str]:
         windows = self.desktop.list_windows(self.app)

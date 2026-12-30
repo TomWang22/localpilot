@@ -9,8 +9,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from evaluation_mcp import LiveDesktop
+from localpilot.evaluation_surface import EvaluationSurface
 from test_document_lifecycle import FakeDesktop
 from xlsx_fixture import write_xlsx
 
@@ -20,8 +23,6 @@ HELDOUT_ANSWERS = UPSTREAM / "heldout-eval-answers"
 
 class EvaluationSurfaceTests(unittest.TestCase):
     def setUp(self) -> None:
-        from localpilot.evaluation_surface import EvaluationSurface
-
         self.tmp = Path(tempfile.mkdtemp())
         authorized = self.tmp / "authorized"
         sources = authorized / "sources"
@@ -85,3 +86,68 @@ class EvaluationSurfaceTests(unittest.TestCase):
         self.assertIn("outcome: verified_success", reply)
         self.assertIn("Capability-Register", reply)
         self.assertEqual(self.desktop.opened[-1].endswith("Capability-Register.xlsx"), True)
+
+    def test_open_after_launch_reports_dispatched_unverified_when_bind_fails(self) -> None:
+        self.desktop.window_title = "New-Hire-Onboarding-Register-WORKING"
+        reply = self.surface.handle(
+            "document_open",
+            {"path": "documents/Capability-Register.xlsx"},
+        )
+        self.assertTrue(self.desktop.opened)
+        self.assertIn("outcome: dispatched_unverified", reply)
+        self.assertNotIn("outcome: not_started", reply)
+        self.assertIn("No matching application window was found after open.", reply)
+
+    def test_window_enumeration_failure_is_not_reported_as_missing_window(self) -> None:
+        self.desktop.list_error = "Window enumeration failed: assistive access denied."
+        reply = self.surface.handle(
+            "document_open",
+            {"path": "documents/Capability-Register.xlsx"},
+        )
+        self.assertTrue(self.desktop.opened)
+        self.assertIn("outcome: dispatched_unverified", reply)
+        self.assertIn("assistive access denied", reply)
+        self.assertNotIn("outcome: not_started", reply)
+
+    def test_unauthorized_open_remains_pre_dispatch_refusal(self) -> None:
+        reply = self.surface.handle(
+            "document_open",
+            {"path": str(ROOT / "README.md")},
+        )
+        self.assertEqual(self.desktop.opened, [])
+        self.assertIn("outcome: not_started", reply)
+
+    def test_live_open_wait_enumeration_failure_is_dispatched_unverified(self) -> None:
+        class FakeAdapter:
+            def handle(self, name: str, arguments: dict) -> str:
+                return "outcome: not_started\nCapability manifest idle timeout exceeded.\n"
+
+        def runner(argv: list[str]) -> tuple[int, str, str]:
+            return 0, "", ""
+
+        desktop = LiveDesktop(FakeAdapter(), "Numbers", runner=runner)
+        surface = EvaluationSurface.from_config(
+            {
+                "allow_roots": [str(self.tmp / "authorized"), str(self.tmp / "working")],
+                "deny_roots": [
+                    str(self.tmp / "answers"),
+                    str(ROOT / "docs" / "research"),
+                    str(ROOT),
+                    str(HELDOUT_ANSWERS),
+                ],
+                "deny_names": ["expected.json", "expected-after-eval.json"],
+                "app": "Numbers",
+                "approved_documents": [str(self.tmp / "authorized" / "documents" / "Capability-Register.xlsx")],
+                "working_path": str(self.tmp / "working" / "Capability-Register-WORKING.xlsx"),
+                "original_path": str(self.tmp / "authorized" / "documents" / "Capability-Register.xlsx"),
+            },
+            desktop=desktop,
+        )
+        reply = surface.handle(
+            "document_open",
+            {"path": "documents/Capability-Register.xlsx"},
+        )
+        self.assertEqual(desktop.last_open["returncode"], 0)
+        self.assertTrue(reply.startswith("outcome: dispatched_unverified\n"))
+        self.assertIn("idle timeout", reply)
+        self.assertNotIn("outcome: not_started", reply)

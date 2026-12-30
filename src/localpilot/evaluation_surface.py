@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from localpilot.document_lifecycle import DesktopPort, DocumentLifecycle
+from localpilot.document_lifecycle import DesktopPort, DocumentLifecycle, LifecycleFailure
 from localpilot.save_export import sha256_file
 from localpilot.scoped_files import ScopedFilesystem
 
@@ -19,6 +19,10 @@ def _ok(text: str) -> str:
 
 def _refuse(reason: str) -> str:
     return f"outcome: not_started\n{reason}\n"
+
+
+def _outcome(outcome: str, reason: str) -> str:
+    return f"outcome: {outcome}\n{reason}\n"
 
 
 class EvaluationSurface:
@@ -103,5 +107,7 @@ class EvaluationSurface:
             return _refuse("Unknown evaluation tool.")
         except PermissionError as exc:
             return _refuse(str(exc))
+        except LifecycleFailure as exc:
+            return _outcome(exc.outcome, str(exc))
         except Exception as exc:
             return _refuse(str(exc))

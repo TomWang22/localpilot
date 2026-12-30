@@ -50,11 +50,13 @@ class FakeDesktop:
         self.committed_b = ""
         self.observation_n = 0
         self.calls: list[tuple[str, dict]] = []
+        self.window_title: str | None = None
+        self.list_error: str | None = None
 
     def open_document(self, path: Path) -> None:
         self.opened.append(str(path))
         self.closed = False
-        title = path.stem
+        title = self.window_title or path.stem
         self.windows = [
             {
                 "app": "Numbers",
@@ -65,6 +67,8 @@ class FakeDesktop:
         ]
 
     def list_windows(self, app: str) -> list[dict[str, str]]:
+        if self.list_error:
+            raise RuntimeError(self.list_error)
         return [dict(item) for item in self.windows if item["app"] == app]
 
     def handle(self, name: str, arguments: dict) -> str:

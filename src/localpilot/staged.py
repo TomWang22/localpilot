@@ -237,6 +237,8 @@ class StagedRegisterController:
                 pending[0],
                 continuation=record.prose_only_continuations > 0,
                 context_limit=self.context_limit,
+                window=str((record.plan or {}).get("window") or ""),
+                table_row=str((record.plan or {}).get("table_row") or ""),
             )
         if record.stage == "extract" or not record.extraction:
             prefix = (
@@ -258,6 +260,8 @@ class StagedRegisterController:
             pending[0],
             continuation=record.prose_only_continuations > 0,
             context_limit=self.context_limit,
+            window=str((record.plan or {}).get("window") or ""),
+            table_row=str((record.plan or {}).get("table_row") or ""),
         )
 
     def _map_prompt(self, record: TaskRecord, *, repair: bool) -> str:
@@ -636,7 +640,13 @@ class StagedRegisterController:
         if path is None:
             return
         pending = pending_enter_cells(record.plan, record.checkpoints)
-        payload = pending[0] if pending else {"action": "none"}
+        if pending:
+            payload = dict(pending[0])
+            payload["window"] = str((record.plan or {}).get("window") or "")
+            payload["table_row"] = str((record.plan or {}).get("table_row") or payload.get("table_row") or "")
+            payload["preserved_cols"] = ["A"]
+        else:
+            payload = {"action": "none"}
         Path(path).write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n")
 
     def _timed_out(self, record: TaskRecord) -> bool:

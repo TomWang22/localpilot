@@ -13,7 +13,7 @@ from localpilot.cell_execution import (
     parse_editor_state,
     parse_observation_id,
 )
-from localpilot.execution import WINDOW, cell_values_match
+from localpilot.execution import cell_values_match
 from localpilot.outcomes import classify_act_outcome
 
 
@@ -74,7 +74,7 @@ class CellEnterTransaction:
 
     @property
     def table_row(self) -> str:
-        return str(self.target.get("table_row") or "3")
+        return str(self.target.get("table_row") or "")
 
     @property
     def table_col(self) -> str:
@@ -182,7 +182,7 @@ class CellEnterTransaction:
     def _authorize(self, arguments: dict[str, Any]) -> str:
         if str(self.target.get("action") or "enter") not in {"enter", ""}:
             return "No authorized enter-cell target is published."
-        if not self.table_col or not self.intended:
+        if not self.table_row or not self.table_col or not self.intended:
             return "No authorized enter-cell target is published."
         if str(arguments.get("table_row") or "") != self.table_row:
             return "The requested row is not the current authorized cell."
@@ -192,20 +192,21 @@ class CellEnterTransaction:
             return "The requested value does not match the persisted plan."
         if is_formula(self.intended) or is_formula(str(arguments.get("value") or "")):
             return "formula values are not authorized."
-        if self.table_col == "A":
-            return "The preserved name cell cannot be entered."
+        preserved = {str(item) for item in (self.target.get("preserved_cols") or [])}
+        if self.table_col in preserved:
+            return "The preserved cell cannot be entered."
         return ""
 
     def _observe(self) -> str:
-        reply = self.downstream.handle(
-            "observe",
-            {
-                "app": "Numbers",
-                "window": WINDOW,
-                "within": "AXTable",
-                "rows": self.table_row,
-            },
-        )
+        observe_args = {
+            "app": str(self.target.get("app") or "Numbers"),
+            "within": "AXTable",
+            "rows": self.table_row,
+        }
+        window = str(self.target.get("window") or "")
+        if window:
+            observe_args["window"] = window
+        reply = self.downstream.handle("observe", observe_args)
         if observe_outcome(reply) != "verified_success":
             return self._result(
                 "not_started",
@@ -250,7 +251,7 @@ def enter_cell_tool() -> dict[str, Any]:
         "name": "enter_cell",
         "description": (
             "Enter one authorized Numbers cell using the verified GUI transaction. "
-            "Provide table_row, table_col, and the persisted plan value. "
+            "Provide table_row, table_col, and the authorized value. "
             "The tool observes the target, opens or resumes the editor, verifies "
             "the editor text, commits with Return, and independently verifies the "
             "committed cell. It does not write spreadsheet files."
@@ -258,9 +259,9 @@ def enter_cell_tool() -> dict[str, Any]:
         "inputSchema": {
             "type": "object",
             "properties": {
-                "table_row": {"type": "string", "description": "Authorized table row, such as 3."},
+                "table_row": {"type": "string", "description": "Authorized table row."},
                 "table_col": {"type": "string", "description": "Authorized table column, such as B."},
-                "value": {"type": "string", "description": "Exact persisted plan value for that cell."},
+                "value": {"type": "string", "description": "Exact authorized value for that cell."},
             },
             "required": ["table_row", "table_col", "value"],
             "additionalProperties": False,

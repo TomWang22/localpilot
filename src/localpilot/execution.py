@@ -8,9 +8,6 @@ from __future__ import annotations
 
 from typing import Any
 
-WINDOW = "New-Hire-Onboarding-Register-WORKING"
-TABLE_ROW = "3"
-
 
 def pending_enter_cells(
     plan: dict[str, Any] | None,
@@ -45,6 +42,8 @@ def cell_entry_prompt(
     *,
     continuation: bool = False,
     context_limit: int = 16384,
+    window: str,
+    table_row: str,
 ) -> str:
     col = str(cell.get("table_col") or "")
     header = str(cell.get("header") or "")
@@ -58,11 +57,11 @@ def cell_entry_prompt(
         )
     return (
         f"{prefix}"
-        f"Enter one authorized row-3 cell in the Numbers window {WINDOW}.\n"
-        f"Target table_row={TABLE_ROW} table_col={col}, header {header}. "
-        f"Enter the value {value}. Preserve column A. "
+        f"Enter one authorized cell in the Numbers window {window}.\n"
+        f"Target table_row={table_row} table_col={col}, header {header}. "
+        f"Enter the value {value}. "
         "Leave required blank cells unchanged. Do not change any other cell.\n"
-        "Call desktop__enter_cell with table_row=3, "
+        f"Call desktop__enter_cell with table_row={table_row}, "
         f"table_col={col}, and value {value}. "
         "That compound operation owns observe, editor open or resume, type, "
         "editor verification, Return, and committed-cell verification. "

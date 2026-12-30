@@ -18,9 +18,15 @@ ObserveFn = Callable[[str], str]
 
 
 class LiveRegisterObserver:
-    def __init__(self, observe_text: ObserveFn, working_path: Path | None = None) -> None:
+    def __init__(
+        self,
+        observe_text: ObserveFn,
+        working_path: Path | None = None,
+        saved_row: int | None = None,
+    ) -> None:
         self.observe_text = observe_text
         self.working_path = Path(working_path) if working_path is not None else None
+        self.saved_row = saved_row
 
     def observe_headers(self) -> dict[str, str]:
         return parse_observation_headers(self.observe_text("1"))
@@ -31,10 +37,12 @@ class LiveRegisterObserver:
     def read_saved_row(self) -> dict[str, str]:
         if self.working_path is None:
             raise RuntimeError("Working workbook path is required for saved-row verification.")
+        if self.saved_row is None:
+            raise RuntimeError("Saved workbook row is required for verification.")
         try:
-            _headers, row = read_xlsx_verification_row(self.working_path, 3)
+            _headers, row = read_xlsx_verification_row(self.working_path, int(self.saved_row))
         except SavedDateError:
-            _headers, row = read_xlsx_row(self.working_path, 3)
+            _headers, row = read_xlsx_row(self.working_path, int(self.saved_row))
         return row
 
 

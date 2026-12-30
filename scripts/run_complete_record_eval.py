@@ -83,6 +83,7 @@ def main() -> None:
         register=LiveRegisterObserver(
             lambda rows: observe_rows(helper, rows),
             working_path=working,
+            saved_row=3,
         ),
         exporter=exporter,
         lease=FileLease(env_path("LOCALPILOT_LEASE_PATH")),

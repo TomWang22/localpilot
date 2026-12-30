@@ -78,7 +78,7 @@ class CellExecutionMachine:
 
     @property
     def table_row(self) -> str:
-        return str(self.target.get("table_row") or "3")
+        return str(self.target.get("table_row") or "")
 
     @property
     def table_col(self) -> str:
